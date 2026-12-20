@@ -15,6 +15,7 @@ import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
+import 'package:lichess_mobile/src/view/chesscom/chesscom_username.dart';
 import 'package:lichess_mobile/src/view/home/home_tab_screen.dart';
 import 'package:lichess_mobile/src/view/settings/account_preferences_screen.dart';
 import 'package:lichess_mobile/src/view/settings/app_log_settings_screen.dart';
@@ -47,6 +48,7 @@ class const SettingsScreen({super.key}) extends ConsumerWidget {
     final generalPrefs = ref.watch(generalPreferencesProvider);
     final packageInfo = ref.read(preloadedDataProvider).requireValue.packageInfo;
     final authUser = ref.watch(authControllerProvider);
+    final chessComUsername = ref.watch(chessComUsernameProvider);
     final account = ref.watch(accountProvider);
     final signOutState = ref.watch(signOutMutation);
     final dbSize = ref.watch(getDbSizeInBytesProvider);
@@ -82,6 +84,12 @@ class const SettingsScreen({super.key}) extends ConsumerWidget {
           ListSection(
             hasLeading: true,
             children: [
+              SettingsListTile(
+                icon: const Icon(Symbols.chess_rounded),
+                settingsLabel: const Text('Chess.com username'),
+                settingsValue: chessComUsername.isEmpty ? 'Not set' : chessComUsername,
+                onTap: () => showChessComUsernameDialog(context, ref),
+              ),
               SettingsListTile(
                 icon: const Icon(Icons.music_note_outlined),
                 settingsLabel: Text(context.l10n.sound),

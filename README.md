@@ -1,71 +1,71 @@
-# Lichess Mobile
+# Lichess Plus
 
-Second iteration of the [Lichess mobile app](https://lichess.org/mobile).
+A fork of the [Lichess mobile app](https://github.com/lichess-org/mobile)
+(Flutter) that adds one thing the official app doesn't have: **your Chess.com
+games, analysable in Lichess with a single tap.**
 
-## How to contribute
+## What it adds
 
-Contributions to this project are welcome!
+- A **Chess.com tab** as the first of six bottom tabs (Chess.com, Home,
+  Puzzles, Learn, Watch, More — the original five are unchanged).
+- The tab lists the finished standard games of a Chess.com account, newest
+  first, with opponent, rating, your colour, result, time class and date.
+  The username is configurable in **Settings → Chess.com username** (empty by
+  default), so anyone can use the app with their own account.
+- One **Analyze** button per game. Tapping it:
+  1. imports the game's PGN to Lichess (`POST /api/import`) using your
+     logged-in Lichess account,
+  2. requests server computer analysis
+     (`POST /game/<id>/request-analysis`) — the same as ticking
+     "Request a computer analysis" on lichess.org/paste,
+  3. opens the in-app analysis screen, oriented to the colour you played.
+- Imported games are cached locally, so re-tapping a game opens its analysis
+  instead of importing it again (button changes to **View analysis**).
 
-If you want to contribute, please read the [contributing guide](./CONTRIBUTING.md).
+No manual PGN copy-paste, no uploading on the website, no bouncing between
+the site and the app.
 
-If you are new to this project, you can [read the documentation](./docs) to get
-started. The [AGENTS.md](./AGENTS.md) is also a good resource to understand the
-codebase.
+## Usage
 
-## Setup
+1. Install the APK (it installs alongside the official Lichess app; package
+   `org.lichess.mobileV2.meysam`, label "Lichess Plus").
+2. Sign in to your Lichess account inside the app (once). Browser sign-in
+   works; when Android asks which app to open after login, choose
+   **Lichess Plus**. If it opens the official app instead, clear the official
+   app's defaults (Android Settings → Apps → Lichess → Open by default →
+   Clear defaults) and retry. Sign-in with an email code also works and never
+   leaves the app.
+3. Open the **Chess.com** tab and set your Chess.com username.
+4. Tap **Analyze** on any game.
 
-tl;dr: Install Flutter, clone the repo, run in order:
-- `flutter pub get`
-- `dart run build_runner watch`
-- `flutter analyze --watch`
+## Notes and limitations
 
-and you're ready to code!
+- Server analysis requires a Lichess account and counts against Lichess's
+  daily analysis limits.
+- Push notifications may not work in this fork (Firebase is registered for
+  the official package name).
+- lichess.org deep links still open the official app.
+- This is an unofficial fork, not affiliated with Lichess or Chess.com.
+  Chess.com games are read through the public Chess.com API.
 
-See [the dev environment docs](./docs/setting_dev_env.md) for detailed instructions.
+## Building
 
-## Running the app
-
-To run the app, you can use the following command:
+Standard Lichess Mobile setup (see [docs](./docs/setting_dev_env.md) and
+[AGENTS.md](./AGENTS.md)):
 
 ```bash
-# if not already done, run the code generation
+flutter pub get
 dart run build_runner build
-
-# run the app on all available devices
-flutter run -d all
+flutter build apk --release --dart-define=LICHESS_HOST=lichess.org
 ```
 
-### Previewing the platform designs
+Release signing uses your own keystore via `android/key.properties`
+(gitignored, not included in this repo).
 
-To check the iOS and Android designs on any device, run the app in device preview:
+## License
 
-```bash
-flutter run -t lib/device_preview_main.dart
-```
-
-See [Device preview](./docs/setting_dev_env.md#device-preview) for how to use it and its
-limitations.
-
-## Running tests
-
-To run the tests, you can use the following command:
-
-```bash
-# if not already done, run the code generation
-dart run build_runner build
-
-flutter test
-```
-
-## Internationalisation
-
-Do not edit the files in `translation/` folder (except `translation/source/mobile.xml`), nor the `app_en.arb` file: these files are generated.
-For more information, see [Internationalisation](./docs/internationalisation.md).
-
-## Releasing
-
-Only for members of lichess team.
-
-1. Bump the pubspec.yaml version number. This can be in a PR making a change or a separate PR. Use semantic versioning to determine which part to increment. The version number after the + should also be incremented. For example 0.3.3+000303 with a patch should become 0.3.4+000304.
-2. Run workflow [Deploy to Play Store](https://github.com/lichess-org/mobile/actions/workflows/deploy_play_store.yml)
-3. [Publish on F-Droid](./docs/publish_fdroid.md)
+Same as upstream Lichess Mobile — see [LICENSE](./LICENSE). All credit for
+the app itself goes to the Lichess team and contributors; this fork only adds
+the Chess.com tab and related wiring
+(`lib/src/view/chesscom/`, tab navigation, a username setting, and sign-in
+guidance).

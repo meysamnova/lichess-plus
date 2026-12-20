@@ -2,6 +2,7 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoColors;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
+import 'package:lichess_mobile/src/view/chesscom/chesscom_tab_screen.dart';
 import 'package:lichess_mobile/src/view/home/home_tab_screen.dart';
 import 'package:lichess_mobile/src/view/learn/learn_tab_screen.dart';
 import 'package:lichess_mobile/src/view/more/more_tab_screen.dart';
@@ -30,16 +31,22 @@ class const MainTabScaffold({super.key}) extends ConsumerWidget {
       final tabBarHeight =
           (NavigationBarTheme.of(context).height ?? _kNavigationBarDefaultHeight) +
           MediaQuery.paddingOf(context).bottom;
-      final navigationBar = NavigationBar(
-        selectedIndex: currentTab.index,
-        destinations: [
-          for (final tab in BottomTab.values)
-            NavigationDestination(
-              icon: Icon(tab.icon, fill: tab == currentTab ? 1 : 0),
-              label: tab.label(context.l10n),
-            ),
-        ],
-        onDestinationSelected: (i) => _onItemTapped(ref, i),
+      // Six tabs (Chess.com + the original five): shrink the labels a bit
+      // so they all fit.
+      final navigationBar = NavigationBarTheme(
+        data: NavigationBarTheme.of(context)
+            .copyWith(labelTextStyle: const WidgetStatePropertyAll(TextStyle(fontSize: 11))),
+        child: NavigationBar(
+          selectedIndex: currentTab.index,
+          destinations: [
+            for (final tab in BottomTab.values)
+              NavigationDestination(
+                icon: Icon(tab.icon, fill: tab == currentTab ? 1 : 0),
+                label: tab.label(context.l10n),
+              ),
+          ],
+          onDestinationSelected: (i) => _onItemTapped(ref, i),
+        ),
       );
       // The tab navigators cover the whole screen, below the navigation bar: the routes shown with
       // it are laid out above it ([TabRoutePage]), the routes hiding it cover the whole screen.
@@ -172,6 +179,8 @@ class const MainTabScaffold({super.key}) extends ConsumerWidget {
         );
       } else {
         switch (tappedTab) {
+          case BottomTab.chesscom:
+            chessComTabInteraction.notifyItemTapped();
           case BottomTab.home:
             homeTabInteraction.notifyItemTapped();
           case BottomTab.puzzles:
@@ -193,29 +202,35 @@ class const MainTabScaffold({super.key}) extends ConsumerWidget {
     switch (index) {
       case 0:
         return _MaterialTabView(
+          navigatorKey: chessComNavigatorKey,
+          tab: BottomTab.chesscom,
+          builder: (context) => const ChessComTabScreen(),
+        );
+      case 1:
+        return _MaterialTabView(
           navigatorKey: homeNavigatorKey,
           tab: BottomTab.home,
           builder: (context) => const HomeTabScreen(),
         );
-      case 1:
+      case 2:
         return _MaterialTabView(
           navigatorKey: puzzlesNavigatorKey,
           tab: BottomTab.puzzles,
           builder: (context) => const PuzzleTabScreen(),
         );
-      case 2:
+      case 3:
         return _MaterialTabView(
           navigatorKey: learnNavigatorKey,
           tab: BottomTab.learn,
           builder: (context) => const LearnTabScreen(),
         );
-      case 3:
+      case 4:
         return _MaterialTabView(
           navigatorKey: watchNavigatorKey,
           tab: BottomTab.watch,
           builder: (context) => const WatchTabScreen(),
         );
-      case 4:
+      case 5:
         return _MaterialTabView(
           navigatorKey: moreNavigatorKey,
           tab: BottomTab.more,

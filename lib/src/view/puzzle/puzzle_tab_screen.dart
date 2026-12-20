@@ -67,7 +67,7 @@ class const _PuzzleTabScaffold({required final Widget body}) extends ConsumerWid
       canPop: false,
       onPopInvokedWithResult: (bool didPop, _) {
         if (!didPop) {
-          ref.read(currentBottomTabProvider.notifier).state = BottomTab.home;
+          ref.read(currentBottomTabProvider.notifier).state = BottomTab.chesscom;
         }
       },
       child: PlatformScaffold(

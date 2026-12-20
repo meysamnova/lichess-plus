@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
-const kLichessHost = String.fromEnvironment('LICHESS_HOST', defaultValue: 'lichess.dev');
+const kLichessHost = String.fromEnvironment('LICHESS_HOST', defaultValue: 'lichess.org');
 
 /// The websocket host used when the server could not tell which ones to use, or the one set with
 /// `--dart-define=LICHESS_WS_HOST`, which overrides the hosts given by the server.

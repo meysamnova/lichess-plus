@@ -9,6 +9,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum BottomTab() {
+  chesscom,
   home,
   puzzles,
   learn,
@@ -17,6 +18,8 @@ enum BottomTab() {
 
   String label(AppLocalizations strings) {
     switch (this) {
+      case BottomTab.chesscom:
+        return 'Chess.com';
       case BottomTab.home:
         return strings.mobileHomeTab;
       case BottomTab.puzzles:
@@ -32,6 +35,8 @@ enum BottomTab() {
 
   IconData get icon {
     switch (this) {
+      case BottomTab.chesscom:
+        return Symbols.chess_rounded;
       case BottomTab.home:
         return Symbols.home_rounded;
       case BottomTab.puzzles:
@@ -46,11 +51,13 @@ enum BottomTab() {
   }
 }
 
-final currentBottomTabProvider = StateProvider<BottomTab>((ref) => BottomTab.home);
+final currentBottomTabProvider = StateProvider<BottomTab>((ref) => BottomTab.chesscom);
 
 final currentNavigatorKeyProvider = Provider<GlobalKey<NavigatorState>>((ref) {
   final currentTab = ref.watch(currentBottomTabProvider);
   switch (currentTab) {
+    case BottomTab.chesscom:
+      return chessComNavigatorKey;
     case BottomTab.home:
       return homeNavigatorKey;
     case BottomTab.puzzles:
@@ -67,6 +74,8 @@ final currentNavigatorKeyProvider = Provider<GlobalKey<NavigatorState>>((ref) {
 final currentRootScrollControllerProvider = Provider<ScrollController>((ref) {
   final currentTab = ref.watch(currentBottomTabProvider);
   switch (currentTab) {
+    case BottomTab.chesscom:
+      return chessComScrollController;
     case BottomTab.home:
       return homeScrollController;
     case BottomTab.puzzles:
@@ -80,12 +89,14 @@ final currentRootScrollControllerProvider = Provider<ScrollController>((ref) {
   }
 });
 
+final chessComNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'chesscom');
 final homeNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'home');
 final puzzlesNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'puzzles');
 final learnNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'learn');
 final watchNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'watch');
 final moreNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'more');
 
+final chessComScrollController = ScrollController(debugLabel: 'ChessComScroll');
 final homeScrollController = ScrollController(debugLabel: 'HomeScroll');
 final puzzlesScrollController = ScrollController(debugLabel: 'PuzzlesScroll');
 final learnScrollController = ScrollController(debugLabel: 'learnScroll');
@@ -496,6 +507,7 @@ class BottomTabInteraction() extends ChangeNotifier {
   }
 }
 
+final chessComTabInteraction = BottomTabInteraction();
 final homeTabInteraction = BottomTabInteraction();
 final puzzlesTabInteraction = BottomTabInteraction();
 final learnTabInteraction = BottomTabInteraction();

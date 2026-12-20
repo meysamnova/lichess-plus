@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
-import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/auth/email_login_screen.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_action_sheet.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,9 +17,28 @@ Future<void> showSignInOptions(BuildContext context, WidgetRef ref) {
 
   return showAdaptiveActionSheet<void>(
     context: context,
+    // Browser sign-in returns via org.lichess.mobile://login-callback, which
+    // the official Lichess app also claims (the server only allows the
+    // web:mobile scope for that redirect origin), so tell the user to pick
+    // this app in the Android chooser, and how to reset a wrong default.
+    title: const Text(
+      'Browser sign-in tip: when Android asks which app to open, choose '
+      '"Lichess Plus". If it opens the official Lichess app instead, clear '
+      'its defaults first: Settings > Apps > Lichess > Open by default > '
+      'Clear defaults, then try again.',
+    ),
     actions: [
+      // Email code first: it never leaves the app, so it cannot be claimed
+      // by the official Lichess app; it is the reliable sign-in path here.
       BottomSheetAction(
-        makeLabel: (context) => Text(context.l10n.mobileSignInWithBrowser),
+        makeLabel: (context) => const Text('Sign in with an email code (recommended)'),
+        leading: const Icon(Icons.mail_outline),
+        onPressed: () {
+          navigator.pushHidingTabBar(EmailLoginScreen.buildRoute());
+        },
+      ),
+      BottomSheetAction(
+        makeLabel: (context) => const Text('Sign in with the browser'),
         leading: const Icon(Icons.open_in_browser),
         onPressed: () {
           // The error is surfaced by the caller's [ref.listen] on [signInMutation]; ignore the
@@ -28,13 +46,6 @@ Future<void> showSignInOptions(BuildContext context, WidgetRef ref) {
           signInMutation.run(ref, (tsx) async {
             await tsx.get(authControllerProvider.notifier).signIn();
           }).ignore();
-        },
-      ),
-      BottomSheetAction(
-        makeLabel: (context) => Text(context.l10n.mobileSignInWithEmail),
-        leading: const Icon(Icons.mail_outline),
-        onPressed: () {
-          navigator.pushHidingTabBar(EmailLoginScreen.buildRoute());
         },
       ),
     ],

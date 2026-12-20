@@ -18,7 +18,17 @@ const _kOAuthCustomSchemeCallbackHost = 'login-callback';
 ///
 /// Custom schemes are more universally supported across Android browsers/OEMs than
 /// HTTPS App Link redirects, so they are used on every platform and host.
-const kOAuthRedirectUri = '$kLichessCustomUriSchemeName://$_kOAuthCustomSchemeCallbackHost';
+/// OAuth redirect scheme. This MUST stay `org.lichess.mobile`: on the server
+/// (lila OAuthSignedClient) the `web:mobile` scope is only allowed for the
+/// signed client `lichess_mobile` with redirect origin
+/// `org.lichess.mobile://`, so any other scheme fails with "Invalid scopes"
+/// (that was the v0.33.2 browser-login bug). The official app claims the same
+/// scheme, so Android may ask which app to open after browser sign-in; the
+/// user must choose this app ("Lichess Plus"). Must stay in sync with the
+/// RedirectUriReceiverActivity intent-filter in
+/// `android/app/src/main/AndroidManifest.xml`.
+const kOAuthRedirectScheme = 'org.lichess.mobile';
+const kOAuthRedirectUri = '$kOAuthRedirectScheme://$_kOAuthCustomSchemeCallbackHost';
 const oauthScopes = ['web:mobile'];
 
 /// Thrown when the user dismisses the OAuth session before completing it.

@@ -7,6 +7,8 @@ import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
 import 'package:lichess_mobile/src/model/game/exported_game.dart';
+import 'package:lichess_mobile/src/model/game/game_repository_providers.dart';
+
 import 'package:lichess_mobile/src/model/game/player.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/focus_detector.dart';
@@ -350,6 +352,13 @@ class const _Body({
           ref.read(analysisControllerProvider(options).notifier).onFocusRegained();
         }
       },
+      onForegroundGained: () {
+        if (options case ArchivedGame(:final gameId)
+            when ref.read(ctrlProvider).value?.playersAnalysis == null) {
+          ref.invalidate(archivedGameProvider(gameId));
+        }
+      },
+
       child: AnalysisLayout(
         tabs: tabs,
         tabController: controller,
@@ -402,7 +411,7 @@ class const _Body({
           AnalysisTreeView(options),
           if (options case ArchivedGame())
             ServerAnalysisSummary(
-              serverAnalysisSource: analysisState.serverAnalysisSource,
+              serverAnalysisSource: null,
               playersAnalysis: analysisState.playersAnalysis,
               pgnHeaders: analysisState.pgnHeaders,
               whiteUser: analysisState.archivedGame?.white.user,
@@ -419,7 +428,6 @@ class const _Body({
                           .jumpToNthNodeOnMainline,
                     )
                   : null,
-              onRequestServerAnalysis: ref.read(ctrlProvider.notifier).requestServerAnalysis,
             ),
           if (tabs.contains(AnalysisTab.moveTimes))
             ListView(
@@ -616,28 +624,9 @@ class const _BottomBar({
               );
             },
           ),
+
         if (options case ArchivedGame())
-          if (analysisState.canRequestServerAnalysis)
-            BottomSheetAction(
-              makeLabel: (context) => Text(context.l10n.requestAComputerAnalysis),
-              onPressed: () {
-                if (authUser == null) {
-                  showSnackBar(context, context.l10n.youNeedAnAccountToDoThat);
-                  return;
-                }
-                ref
-                    .read(analysisControllerProvider(options).notifier)
-                    .requestServerAnalysis()
-                    .catchError((Object e) {
-                      if (context.mounted) {
-                        showSnackBar(context, e.toString(), type: SnackBarType.error);
-                      }
-                    });
-                tabController.animateTo(2);
-              },
-            ),
-        if (options case ArchivedGame())
-          if (analysisState.isComputerAnalysisAllowed)
+          if (analysisState.isComputerAnalysisAllowed && analysisState.hasServerAnalysis)
             if (mySide != null)
               BottomSheetAction(
                 makeLabel: (context) => Text(context.l10n.learnFromYourMistakes),

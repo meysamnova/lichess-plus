@@ -6,7 +6,6 @@ import 'package:lichess_mobile/src/binding/binding.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
-import 'package:lichess_mobile/src/model/game/game_repository.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/view/account/account_menu.dart';
@@ -30,7 +29,7 @@ class const _ChessComGame({
   required final DateTime endTime,
 });
 
-class const _ImportedGame(final String lichessId, final bool analysisRequested);
+class const _ImportedGame(final String lichessId);
 
 final _chessComGamesProvider = FutureProvider.autoDispose.family<List<_ChessComGame>, String>((
   ref,
@@ -112,10 +111,7 @@ Map<String, _ImportedGame> _readImportsCache() {
     final json = jsonDecode(stored) as Map<String, dynamic>;
     return json.map((key, value) {
       final entry = value as Map<String, dynamic>;
-      return MapEntry(
-        key,
-        _ImportedGame(entry['id'] as String, entry['analysis'] as bool? ?? false),
-      );
+      return MapEntry(key, _ImportedGame(entry['id'] as String));
     });
   } catch (_) {
     return {};
@@ -126,15 +122,13 @@ Future<void> _writeImportsCache(Map<String, _ImportedGame> cache) {
   return LichessBinding.instance.sharedPreferences.setString(
     _kImportsCacheKey,
     jsonEncode({
-      for (final entry in cache.entries)
-        entry.key: {'id': entry.value.lichessId, 'analysis': entry.value.analysisRequested},
+      for (final entry in cache.entries) entry.key: {'id': entry.value.lichessId},
     }),
   );
 }
 
-/// Tab showing the configured chess.com account's games, each with a one-tap
-/// button that imports the game to Lichess, requests server computer
-/// analysis and opens the analysis screen inside the app.
+/// Tab showing the configured chess.com account's games, with an action that imports the game to
+/// Lichess when needed and opens it in the in-app analysis screen.
 class const ChessComTabScreen({super.key}) extends ConsumerStatefulWidget {
   @override
   ConsumerState<ChessComTabScreen> createState() => _ChessComTabScreenState();
@@ -177,33 +171,24 @@ class _ChessComTabScreenState() extends ConsumerState<ChessComTabScreen> {
         );
         final json = jsonDecode(body) as Map<String, dynamic>;
         final id = json['id'] as String;
-        imported = _ImportedGame(id, false);
+        imported = _ImportedGame(id);
         _imports = {..._imports, cacheKey: imported};
         await _writeImportsCache(_imports);
         if (mounted) setState(() {});
       }
-      final current = imported;
-      if (!current.analysisRequested) {
-        try {
-          await ref.read(gameRepositoryProvider).requestServerAnalysis(GameId(current.lichessId));
-          imported = _ImportedGame(current.lichessId, true);
-          _imports = {..._imports, cacheKey: imported};
-          await _writeImportsCache(_imports);
-        } catch (_) {
-          // Already analysed, daily limit reached, or similar: still open the
-          // analysis screen, where the graph / local engine is available.
-        }
-      }
       if (!mounted) return;
       await Navigator.of(context).pushHidingTabBar(
         AnalysisScreen.buildRoute(
-          AnalysisOptions.archivedGame(orientation: game.mySide, gameId: GameId(current.lichessId)),
+          AnalysisOptions.archivedGame(
+            orientation: game.mySide,
+            gameId: GameId(imported.lichessId),
+          ),
         ),
       );
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('Import/analysis failed: $e')));
+            .showSnackBar(SnackBar(content: Text('Game import failed: $e')));
       }
     } finally {
       if (mounted) setState(() => _busy.remove(game.url));
@@ -294,8 +279,8 @@ class _ChessComTabScreenState() extends ConsumerState<ChessComTabScreen> {
                                 ? '$username — sign in to Lichess first (account icon, top right; '
                                       '"Sign in with an email" works if browser sign-in fails), '
                                       'then tap Analyze.'
-                                : '$username — tap Analyze: the game is imported automatically '
-                                      'and server analysis is requested.',
+                                : '$username — tap Analyze: the game is imported automatically. '
+                                      'Existing server analysis is shown when available.',
                             style: Theme.of(context).textTheme.bodyMedium,
                           ),
                         );
@@ -324,7 +309,7 @@ class _ChessComTabScreenState() extends ConsumerState<ChessComTabScreen> {
                                     height: 18,
                                     child: CircularProgressIndicator(strokeWidth: 2),
                                   )
-                                : Text(imported == null ? 'Analyze' : 'View analysis'),
+                                : Text(imported == null ? 'Import & view' : 'View analysis'),
                           ),
                           onTap: busy ? null : () => _analyse(game, username),
                         ),

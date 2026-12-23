@@ -1,11 +1,8 @@
 import 'dart:async';
 
-import 'package:collection/collection.dart';
-import 'package:dartchess/dartchess.dart';
-import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/model/common/eval.dart';
+
 import 'package:lichess_mobile/src/model/common/node.dart';
 import 'package:lichess_mobile/src/model/game/game_socket_events.dart';
 import 'package:lichess_mobile/src/service/server_analysis_service.dart';
@@ -13,7 +10,7 @@ import 'package:lichess_mobile/src/utils/riverpod.dart';
 
 /// Interface for Notifier's State that uses [ServerAnalysisMixin].
 mixin ServerAnalysisMixinState {
-  /// If null, server analysis can not be requested currently, e.g. because the analyzed game is still ongoing.
+  /// The study chapter that can be requested for server analysis, when supported.
   ServerAnalysisSource? get serverAnalysisSource;
 }
 
@@ -46,10 +43,10 @@ mixin ServerAnalysisMixin<T extends ServerAnalysisMixinState> on AnyNotifier<Asy
   }
 
   @mustCallSuper
-  Future<void> requestServerAnalysis([Side? side]) async {
+  Future<void> requestStudyAnalysis() async {
     final serverAnalysisSource = state.requireValue.serverAnalysisSource;
     if (serverAnalysisSource != null) {
-      await ref.read(serverAnalysisServiceProvider).requestAnalysis(serverAnalysisSource, side);
+      await ref.read(serverAnalysisServiceProvider).requestStudyAnalysis(serverAnalysisSource);
     } else {
       return await Future.error('Cannot request server analysis');
     }
@@ -63,40 +60,5 @@ mixin ServerAnalysisMixin<T extends ServerAnalysisMixinState> on AnyNotifier<Asy
       ServerAnalysisService.mergeOngoingAnalysis(positionTree, event.tree);
       await onServerAnalysisEvent(event);
     }
-  }
-
-  @protected
-  IList<ExternalEval>? makeAcplChartData() {
-    if (!positionTree.mainline.any((node) => node.lichessAnalysisComments != null)) {
-      return null;
-    }
-    final list = positionTree.mainline
-        .map(
-          (node) => (
-            node.position.isCheckmate,
-            node.position.turn,
-            node.lichessAnalysisComments?.firstWhereOrNull((c) => c.eval != null)?.eval,
-          ),
-        )
-        .map((el) {
-          final (isCheckmate, side, eval) = el;
-          return eval != null
-              ? ExternalEval(
-                  cp: eval.pawns != null ? cpFromPawns(eval.pawns!) : null,
-                  mate: eval.mate,
-                  depth: eval.depth,
-                )
-              : ExternalEval(
-                  cp: null,
-                  // hack to display checkmate as the max eval
-                  mate: isCheckmate
-                      ? side == Side.white
-                            ? -1
-                            : 1
-                      : null,
-                );
-        })
-        .toList(growable: false);
-    return list.isEmpty ? null : IList(list);
   }
 }

@@ -472,9 +472,9 @@ class const _Body({
                               .jumpToNthNodeOnMainline,
                         )
                       : null,
-                  onRequestServerAnalysis: ref
+                  onRequestStudyAnalysis: ref
                       .read(studyControllerProvider(options).notifier)
-                      .requestServerAnalysis,
+                      .requestStudyAnalysis,
                 );
               case ChapterServerAnalysisStatus.notEnoughMoves:
                 return _CannotRequestServerAnalysisReason(

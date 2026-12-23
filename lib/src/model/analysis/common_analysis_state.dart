@@ -44,6 +44,41 @@ abstract class CommonAnalysisState() {
 ///
 /// The mixin walks up one step in the tree to find the position **before** the
 /// last move, then delegates to dartchess's [Atomic.explosionSquares].
+/// Builds the ACPL chart data from server evaluations in the game tree.
+IList<ExternalEval>? makeAcplChartData(Root root) {
+  if (!root.mainline.any((node) => node.lichessAnalysisComments != null)) {
+    return null;
+  }
+  final list = root.mainline
+      .map(
+        (node) => (
+          node.position.isCheckmate,
+          node.position.turn,
+          node.lichessAnalysisComments?.firstWhereOrNull((c) => c.eval != null)?.eval,
+        ),
+      )
+      .map((el) {
+        final (isCheckmate, side, eval) = el;
+        return eval != null
+            ? ExternalEval(
+                cp: eval.pawns != null ? cpFromPawns(eval.pawns!) : null,
+                mate: eval.mate,
+                depth: eval.depth,
+              )
+            : ExternalEval(
+                cp: null,
+                // Checkmate is not annotated with an evaluation, so display it as the maximum eval.
+                mate: isCheckmate
+                    ? side == Side.white
+                          ? -1
+                          : 1
+                    : null,
+              );
+      })
+      .toList(growable: false);
+  return list.isEmpty ? null : IList(list);
+}
+
 mixin AnalysisExplosionMixin implements CommonAnalysisState {
   /// The tree root used to find the parent position.
   ///

@@ -32,6 +32,7 @@ class const GameRepository(
           path: '/game/export/$id',
           queryParameters: {
             'clocks': '1',
+            'evals': '1',
             'accuracy': '1',
             if (withBookmarked) 'withBookmarked': '1',
           },
@@ -49,10 +50,6 @@ class const GameRepository(
       }
       throw Exception('Game $id cannot be found in local storage.');
     }
-  }
-
-  Future<void> requestServerAnalysis(GameId id) async {
-    await client.postRead(Uri(path: '/game/$id/request-analysis'));
   }
 
   Future<IList<LightExportedGameWithPov>> getUserGames(

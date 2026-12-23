@@ -13,7 +13,7 @@ import 'package:lichess_mobile/src/model/common/node.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
-import 'package:lichess_mobile/src/service/server_analysis_service.dart';
+
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
@@ -91,12 +91,6 @@ class const RetroScreen({required final RetroOptions options, super.key}) extend
         ],
       ),
       body: switch (asyncState) {
-        AsyncError(error: final ServerAnalysisRequestException refusal) => Center(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(refusal.message, style: Styles.sectionTitle, textAlign: TextAlign.center),
-          ),
-        ),
         // The game itself failed to load, which is worth another try.
         AsyncError() => FullScreenRetryRequest(
           onRetry: () {
@@ -104,16 +98,23 @@ class const RetroScreen({required final RetroOptions options, super.key}) extend
           },
         ),
         _ when value != null => DefaultTabController(length: 1, child: _RetroScreen(options)),
+        AsyncData(value: RetroState(serverAnalysisAvailable: false)) => const Center(
+          child: Padding(
+            padding: EdgeInsets.all(16),
+            child: Text(
+              'No server analysis is available for this game.',
+              style: Styles.sectionTitle,
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
         _ => Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(context.l10n.calculatingMoves),
-              Padding(
-                padding: Styles.bodySectionPadding,
-                child: LinearProgressIndicator(value: asyncState.value?.serverAnalysisProgress),
-              ),
+              const Padding(padding: Styles.bodySectionPadding, child: LinearProgressIndicator()),
             ],
           ),
         ),

@@ -17,7 +17,7 @@ import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/uci.dart';
 import 'package:lichess_mobile/src/model/explorer/opening_explorer.dart';
-import 'package:lichess_mobile/src/model/game/game_socket_events.dart';
+
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/service/server_analysis_service.dart';
 import 'package:lichess_mobile/src/view/analysis/retro_screen.dart';
@@ -164,6 +164,15 @@ String makeEvalHitEvent({
 ''';
 
 void main() {
+  setUpAll(() {
+    registerFallbackValue(
+      const ServerAnalysisSource.studyChapter(
+        studyId: StudyId('study'),
+        chapterId: StudyChapterId('chapter'),
+      ),
+    );
+  });
+
   group('retro screen', () {
     testWidgets('No mistakes on both sides', (WidgetTester tester) async {
       await tester.pumpWidget(await makeTestApp(tester, moves: 'e4 e5'));
@@ -334,103 +343,10 @@ void main() {
       expect(find.text('Next'), findsOneWidget);
     });
 
-    testWidgets('Requests server analysis if not already running', (WidgetTester tester) async {
-      final mockAnalysisService = MockServerAnalysisService();
-      final currentAnalysis = ValueNotifier<ServerAnalysisSource?>(null);
-      final evalEvents = ValueNotifier<(ServerAnalysisSource, ServerEvalEvent)?>(null);
-      when(() => mockAnalysisService.currentAnalysis).thenReturn(currentAnalysis);
-      when(() => mockAnalysisService.lastAnalysisEvent).thenReturn(evalEvents);
-      when(
-        () => mockAnalysisService.requestAnalysis(const ServerAnalysisSource.game(gameId: testId)),
-      ).thenAnswer((_) async {
-        currentAnalysis.value = const ServerAnalysisSource.game(gameId: testId);
-      });
-
-      await tester.pumpWidget(
-        await makeTestApp(
-          tester,
-          moves: 'e4 e5',
-          alreadyHasServerAnalysis: false,
-          overrides: {
-            serverAnalysisServiceProvider: serverAnalysisServiceProvider.overrideWithValue(
-              mockAnalysisService,
-            ),
-          },
-        ),
-      );
-
-      // Wait for loading screen to appear
-      await tester.pump();
-
-      expect(find.text('Calculating moves...'), findsOneWidget);
-
-      expect(currentAnalysis.value, const ServerAnalysisSource.game(gameId: testId));
-
-      // Finish analysis
-      evalEvents.value = (
-        const ServerAnalysisSource.game(gameId: testId),
-        ServerEvalEvent(evals: <ExternalEval>[].lock, tree: {}, isAnalysisComplete: true),
-      );
-      await tester.pump(); // Wait for eval event to be processed
-      expect(find.text('No significant mistakes found for White'), findsOneWidget);
-    });
-
-    testWidgets('Does not request analysis if already running', (WidgetTester tester) async {
-      final mockAnalysisService = MockServerAnalysisService();
-      final currentAnalysis = ValueNotifier<ServerAnalysisSource?>(
-        const ServerAnalysisSource.game(gameId: testId),
-      );
-      final evalEvents = ValueNotifier<(ServerAnalysisSource, ServerEvalEvent)?>(null);
-      when(() => mockAnalysisService.currentAnalysis).thenReturn(currentAnalysis);
-      when(() => mockAnalysisService.lastAnalysisEvent).thenReturn(evalEvents);
-
-      await tester.pumpWidget(
-        await makeTestApp(
-          tester,
-          moves: 'e4 e5',
-          alreadyHasServerAnalysis: false,
-          overrides: {
-            serverAnalysisServiceProvider: serverAnalysisServiceProvider.overrideWithValue(
-              mockAnalysisService,
-            ),
-          },
-        ),
-      );
-
-      // Wait for loading screen to appear
-      await tester.pump();
-
-      expect(find.text('Calculating moves...'), findsOneWidget);
-
-      // Finish analysis
-      evalEvents.value = (
-        const ServerAnalysisSource.game(gameId: testId),
-        ServerEvalEvent(evals: <ExternalEval>[].lock, tree: {}, isAnalysisComplete: true),
-      );
-      await tester.pump(); // Wait for eval event to be processed
-      expect(find.text('No significant mistakes found for White'), findsOneWidget);
-
-      verifyNever(
-        () => mockAnalysisService.requestAnalysis(const ServerAnalysisSource.game(gameId: testId)),
-      );
-    });
-
-    testWidgets('A refused analysis request shows the reason, not the retry screen', (
+    testWidgets('does not request server analysis when none is available', (
       WidgetTester tester,
     ) async {
       final mockAnalysisService = MockServerAnalysisService();
-      final currentAnalysis = ValueNotifier<ServerAnalysisSource?>(null);
-      final evalEvents = ValueNotifier<(ServerAnalysisSource, ServerEvalEvent)?>(null);
-      when(() => mockAnalysisService.currentAnalysis).thenReturn(currentAnalysis);
-      when(() => mockAnalysisService.lastAnalysisEvent).thenReturn(evalEvents);
-      when(
-        () => mockAnalysisService.requestAnalysis(const ServerAnalysisSource.game(gameId: testId)),
-      ).thenAnswer(
-        (_) async => throw ServerAnalysisRequestException(
-          ServerAnalysisRequestError.weeklyLimitReached,
-          'You have reached the weekly analysis limit',
-        ),
-      );
 
       await tester.pumpWidget(
         await makeTestApp(
@@ -444,16 +360,10 @@ void main() {
           },
         ),
       );
+      await tester.pumpAndSettle();
 
-      // Let the refused request reject.
-      await tester.pump();
-      await tester.pump();
-      await tester.pump();
-
-      // Retro is unusable without evals, so the screen has to report why. A retry cannot help
-      // here: the refusal is the server's answer, not a flaky request.
-      expect(find.text('You have reached the weekly analysis limit'), findsOneWidget);
-      expect(find.text('Retry'), findsNothing);
+      expect(find.text('No server analysis is available for this game.'), findsOneWidget);
+      verifyNever(() => mockAnalysisService.requestStudyAnalysis(any()));
     });
 
     testWidgets('A failed game load still offers a retry', (WidgetTester tester) async {

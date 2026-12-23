@@ -253,7 +253,7 @@ class StudyController(final StudyOptions options)
       gamebookActive: study.chapter.gamebook,
       pgn: pgn,
       analysisSummary: analysisSummary,
-      acplChartData: analysisSummary != null ? makeAcplChartData() : null,
+      acplChartData: analysisSummary != null ? makeAcplChartData(_root) : null,
     );
 
     // We need to define the state value in the build method because `requestEval` require the state
@@ -601,7 +601,7 @@ class StudyController(final StudyOptions options)
   Future<void> onServerAnalysisEvent(ServerEvalEvent event) async {
     state = AsyncData(
       state.requireValue.copyWith(
-        acplChartData: makeAcplChartData(),
+        acplChartData: makeAcplChartData(_root),
         analysisSummary: event.analysis != null
             ? (
                 division: event.division != null

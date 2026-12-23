@@ -11,7 +11,7 @@ import 'package:lichess_mobile/src/model/analysis/analysis_preferences.dart';
 import 'package:lichess_mobile/src/model/analysis/common_analysis_state.dart';
 import 'package:lichess_mobile/src/model/analysis/forecast.dart';
 import 'package:lichess_mobile/src/model/analysis/opening_explorer_mixin.dart';
-import 'package:lichess_mobile/src/model/analysis/server_analysis_mixin.dart';
+
 import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
@@ -25,7 +25,7 @@ import 'package:lichess_mobile/src/model/game/exported_game.dart';
 import 'package:lichess_mobile/src/model/game/game.dart';
 import 'package:lichess_mobile/src/model/game/game_repository.dart';
 import 'package:lichess_mobile/src/model/game/game_repository_providers.dart';
-import 'package:lichess_mobile/src/model/game/game_socket_events.dart';
+
 import 'package:lichess_mobile/src/model/game/playable_game.dart';
 import 'package:lichess_mobile/src/model/game/player.dart';
 import 'package:lichess_mobile/src/model/tv/tv_socket_events.dart';
@@ -34,7 +34,7 @@ import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:lichess_mobile/src/service/account_service.dart';
 import 'package:lichess_mobile/src/service/move_feedback.dart';
-import 'package:lichess_mobile/src/service/server_analysis_service.dart';
+
 import 'package:lichess_mobile/src/service/sound_service.dart';
 
 part 'analysis_controller.freezed.dart';
@@ -126,10 +126,7 @@ void clearSavedStandaloneAnalysis() {
 
 class AnalysisController(final AnalysisOptions options)
     extends AsyncNotifier<AnalysisState>
-    with
-        EngineEvaluationMixin,
-        ServerAnalysisMixin<AnalysisState>,
-        OpeningExplorerMixin<AnalysisState>
+    with EngineEvaluationMixin, OpeningExplorerMixin<AnalysisState>
     implements PgnTreeNotifier {
   static final Uri socketUri = Uri(path: '/analysis/socket/v5');
 
@@ -337,7 +334,7 @@ class AnalysisController(final AnalysisOptions options)
         initialPosition: _root.position,
       ),
       playersAnalysis: playersAnalysis,
-      acplChartData: playersAnalysis != null ? makeAcplChartData() : null,
+      acplChartData: playersAnalysis != null ? makeAcplChartData(_root) : null,
       division: division,
     );
 
@@ -772,24 +769,6 @@ class AnalysisController(final AnalysisOptions options)
       clock: (node is Branch) ? node.clock : null,
     );
   }
-
-  @override
-  Future<void> requestServerAnalysis([Side? side]) async {
-    super.requestServerAnalysis(side ?? options.orientation);
-  }
-
-  @override
-  Future<void> onServerAnalysisEvent(ServerEvalEvent event) async {
-    state = AsyncData(
-      state.requireValue.copyWith(
-        acplChartData: makeAcplChartData(),
-        playersAnalysis: event.analysis != null
-            ? (white: event.analysis!.white, black: event.analysis!.black)
-            : null,
-        root: _root.view,
-      ),
-    );
-  }
 }
 
 @freezed
@@ -798,7 +777,6 @@ sealed class const AnalysisState._()
         _$AnalysisState,
         AnalysisExplosionMixin,
         EvaluationMixinState<AnalysisState>,
-        ServerAnalysisMixinState,
         OpeningExplorerMixinState
     implements CommonAnalysisState {
   @override
@@ -916,18 +894,6 @@ sealed class const AnalysisState._()
 
   /// Whether the analysis is for a lichess game.
   bool get isLichessGameAnalysis => gameId != null;
-
-  /// Non-null if server analysis is allowed for this analysis.
-  ///
-  /// It must be a finished lichess game or an imported game.
-  @override
-  ServerAnalysisSource? get serverAnalysisSource =>
-      gameId != null && (pgnHeaders['Result'] != '*' || archivedGame?.source == .import)
-      ? ServerAnalysisSource.game(gameId: gameId!)
-      : null;
-
-  /// Whether the user can request server analysis and has not yet done so.
-  bool get canRequestServerAnalysis => serverAnalysisSource != null && !hasServerAnalysis;
 
   /// Whether the server analysis is available.
   bool get hasServerAnalysis => playersAnalysis != null;

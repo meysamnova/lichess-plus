@@ -8,7 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/analysis/common_analysis_state.dart';
-import 'package:lichess_mobile/src/model/analysis/server_analysis_mixin.dart';
+
 import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
@@ -21,10 +21,10 @@ import 'package:lichess_mobile/src/model/explorer/opening_explorer_preferences.d
 import 'package:lichess_mobile/src/model/explorer/opening_explorer_repository.dart';
 import 'package:lichess_mobile/src/model/game/exported_game.dart';
 import 'package:lichess_mobile/src/model/game/game_repository.dart';
-import 'package:lichess_mobile/src/model/game/game_socket_events.dart';
+
 import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:lichess_mobile/src/service/move_feedback.dart';
-import 'package:lichess_mobile/src/service/server_analysis_service.dart';
+
 import 'package:lichess_mobile/src/service/sound_service.dart';
 import 'package:logging/logging.dart';
 
@@ -81,20 +81,18 @@ final retroControllerProvider = AsyncNotifierProvider.autoDispose
 
 class RetroController(final RetroOptions options)
     extends AsyncNotifier<RetroState>
-    with EngineEvaluationMixin, ServerAnalysisMixin {
+    with EngineEvaluationMixin {
   late Root _root;
 
   late ExportedGame _game;
 
-  final Completer<void> _serverAnalysisCompleter = Completer<void>();
-
-  Timer? _serverAnalysisTimeout;
-
   Timer? _incorrectMoveTimer;
+
+  SocketClient? _socketClient;
 
   @override
   @protected
-  late SocketClient socketClient;
+  SocketClient? get socketClient => _socketClient;
 
   @override
   @protected
@@ -104,14 +102,8 @@ class RetroController(final RetroOptions options)
   Future<RetroState> build() async {
     ref.onDispose(() {
       _incorrectMoveTimer?.cancel();
-      _serverAnalysisTimeout?.cancel();
     });
 
-    socketClient = ref.watch(socketPoolProvider).open(AnalysisController.socketUri);
-
-    // Don't use archivedGameProvider, as its value gets cached when we watch it in AnalysisController,
-    // so when a server analysis is already running, _game.serverAnalysis would still be null.
-    // Request directly from the API instead to get the latest value.
     _game = await ref.read(gameRepositoryProvider).getGame(options.id);
 
     _root = _game.makeTree();
@@ -137,31 +129,13 @@ class RetroController(final RetroOptions options)
       );
 
       state = AsyncValue.data(retroState);
-
-      if (currentServerAnalysis.value != ServerAnalysisSource.game(gameId: options.id)) {
-        requestServerAnalysis().catchError((Object e, StackTrace st) {
-          _logger.warning('Failed to request server analysis', e, st);
-          _serverAnalysisTimeout?.cancel();
-          state = AsyncError(e, st);
-        });
-      }
-
-      _serverAnalysisTimeout = Timer(kMaxWaitForServerAnalysis, () {
-        _logger.warning(
-          'Server analysis did not finish within $kMaxWaitForServerAnalysis for game ${options.id}',
-        );
-        state = AsyncError(
-          Exception('Server analysis did not finish within $kMaxWaitForServerAnalysis'),
-          StackTrace.current,
-        );
-      });
-
       return state.requireValue;
     }
 
+    _socketClient = ref.watch(socketPoolProvider).open(AnalysisController.socketUri);
     state = AsyncData(await _computeMistakes(options.initialSide));
 
-    socketClient.firstConnection.then((_) {
+    _socketClient!.firstConnection.then((_) {
       if (!ref.mounted) return;
       requestEval();
     });
@@ -466,23 +440,6 @@ class RetroController(final RetroOptions options)
       case _:
     }
   }
-
-  @override
-  Future<void> onServerAnalysisEvent(ServerEvalEvent event) async {
-    if (!state.hasValue) return;
-
-    final progress = event.evals.where((e) => e.hasEval).length / _root.mainline.length;
-    state = AsyncValue.data(state.requireValue.copyWith(serverAnalysisProgress: progress));
-
-    if (event.isAnalysisComplete) {
-      _serverAnalysisTimeout?.cancel();
-      if (_serverAnalysisCompleter.isCompleted == false) {
-        _serverAnalysisCompleter.complete();
-      }
-      state = AsyncData(await _computeMistakes(options.initialSide));
-      requestEval();
-    }
-  }
 }
 
 enum RetroFeedback() {
@@ -496,11 +453,7 @@ enum RetroFeedback() {
 
 @freezed
 sealed class const RetroState._()
-    with
-        _$RetroState,
-        AnalysisExplosionMixin,
-        EvaluationMixinState<RetroState>,
-        ServerAnalysisMixinState
+    with _$RetroState, AnalysisExplosionMixin, EvaluationMixinState<RetroState>
     implements CommonAnalysisState {
   @override
   RetroState withThreatMode(bool engineInThreatMode) =>
@@ -510,8 +463,6 @@ sealed class const RetroState._()
     required GameId gameId,
     required bool serverAnalysisAvailable,
 
-    /// Progress of server analysis for the whole game, from 0.0 to 1.0.
-    double? serverAnalysisProgress,
     required IList<Mistake> mistakes,
     required int currentMistakeIndex,
     required RetroFeedback feedback,
@@ -526,9 +477,6 @@ sealed class const RetroState._()
     Move? lastMove,
     @Default(false) bool engineInThreatMode,
   }) = _RetroState;
-
-  @override
-  ServerAnalysisSource get serverAnalysisSource => ServerAnalysisSource.game(gameId: gameId);
 
   @override
   bool get alwaysRequestCloudEval => false;

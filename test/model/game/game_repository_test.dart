@@ -110,6 +110,26 @@ void main() {
       expect(game.data.importDate, '1972.08.31');
     });
 
+    test('requests and imports existing server evaluations', () async {
+      const response = '''
+{"id":"aBcDeFgH","rated":false,"source":"lobby","variant":"standard","speed":"blitz","perf":"blitz","createdAt":1673443822389,"lastMoveAt":1673444036416,"status":"resign","players":{"white":{"name":"White","analysis":{"inaccuracy":0,"mistake":0,"blunder":0}},"black":{"name":"Black","analysis":{"inaccuracy":0,"mistake":0,"blunder":0}}},"winner":"white","moves":"e4 e5","analysis":[{"eval":23,"best":"g1f3","variation":"Nf3 Nc6"},{"eval":-18}]}
+''';
+
+      final mockClient = MockClient((request) {
+        expect(request.url.queryParameters['evals'], '1');
+        return mockResponse(response, 200);
+      });
+
+      final container = await lichessClientContainer(mockClient);
+      final repo = container.read(gameRepositoryProvider);
+      final game = await repo.getGame(const GameId('aBcDeFgH'));
+
+      expect(game.evals, isNotNull);
+      expect(game.evals!.first.cp, 23);
+      expect(game.makeTree().children.first.lichessAnalysisComments, isNotNull);
+      expect(game.playersAnalysis, isNotNull);
+    });
+
     test('imported game without a date tag', () async {
       const testResponse = '''
 {"id":"aBcDeFgH","rated":false,"source":"import","import":{},"variant":"standard","speed":"classical","perf":"classical","createdAt":1673443822389,"lastMoveAt":1673444036416,"status":"resign","players":{"white":{"name":"Fischer, Robert J."},"black":{"name":"Spassky, Boris V."}},"winner":"white","moves":"e4 e5 Nf3"}

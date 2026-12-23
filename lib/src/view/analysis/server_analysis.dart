@@ -2,8 +2,10 @@ import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_preferences.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
+
 import 'package:lichess_mobile/src/model/game/player.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
+
 import 'package:lichess_mobile/src/service/server_analysis_service.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/widgets/acpl_chart.dart';
@@ -16,7 +18,7 @@ class const ServerAnalysisSummary({
   required final PlayersAnalysis? playersAnalysis,
   required final IMap<String, String> pgnHeaders,
   required final AcplChartParams? acplChartParams,
-  required final Future<void> Function() onRequestServerAnalysis,
+  final Future<void> Function()? onRequestStudyAnalysis,
   final LightUser? whiteUser,
   final LightUser? blackUser,
   super.key,
@@ -25,10 +27,9 @@ class const ServerAnalysisSummary({
   Widget build(BuildContext context, WidgetRef ref) {
     final analysisPrefs = ref.watch(analysisPreferencesProvider);
 
-    final currentGameAnalysis = ref.watch(currentAnalysisProvider);
+    final currentServerAnalysis = ref.watch(currentAnalysisProvider);
 
-    final serverAnalysisAllowed = serverAnalysisSource != null;
-    if (analysisPrefs.enableServerAnalysis == false || !serverAnalysisAllowed) {
+    if (analysisPrefs.enableServerAnalysis == false && serverAnalysisSource != null) {
       return Center(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 16.0),
@@ -37,13 +38,12 @@ class const ServerAnalysisSummary({
             children: [
               const Spacer(),
               Text(context.l10n.computerAnalysisDisabled),
-              if (serverAnalysisAllowed)
-                FilledButton.tonal(
-                  onPressed: () {
-                    ref.read(analysisPreferencesProvider.notifier).toggleServerAnalysis();
-                  },
-                  child: Text(context.l10n.enable),
-                ),
+              FilledButton.tonal(
+                onPressed: () {
+                  ref.read(analysisPreferencesProvider.notifier).toggleServerAnalysis();
+                },
+                child: Text(context.l10n.enable),
+              ),
               const Spacer(),
             ],
           ),
@@ -54,7 +54,7 @@ class const ServerAnalysisSummary({
     return playersAnalysis != null
         ? ListView(
             children: [
-              if (serverAnalysisSource == currentGameAnalysis)
+              if (serverAnalysisSource != null && serverAnalysisSource == currentServerAnalysis)
                 const Padding(
                   padding: EdgeInsets.only(top: 16.0),
                   child: WaitingForServerAnalysis(),
@@ -74,57 +74,40 @@ class const ServerAnalysisSummary({
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Spacer(),
-              if (currentGameAnalysis == serverAnalysisSource)
+              if (serverAnalysisSource != null && currentServerAnalysis == serverAnalysisSource)
                 const Center(
                   child: Padding(
                     padding: EdgeInsets.symmetric(vertical: 16.0),
                     child: WaitingForServerAnalysis(),
                   ),
-                )
-              else
+                ),
+              if (serverAnalysisSource != null && onRequestStudyAnalysis != null)
                 Center(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 16.0),
-                    child: Builder(
-                      builder: (context) {
-                        Future<void>? pendingRequest;
-                        return StatefulBuilder(
-                          builder: (context, setState) {
-                            return FutureBuilder<void>(
-                              future: pendingRequest,
-                              builder: (context, snapshot) {
-                                return FilledButton.tonal(
-                                  onPressed: ref.watch(authControllerProvider) == null
-                                      ? () {
-                                          showSnackBar(
-                                            context,
-                                            context.l10n.youNeedAnAccountToDoThat,
-                                          );
-                                        }
-                                      : snapshot.connectionState == ConnectionState.waiting
-                                      ? null
-                                      : () {
-                                          setState(() {
-                                            pendingRequest = onRequestServerAnalysis().catchError((
-                                              Object e,
-                                            ) {
-                                              if (context.mounted) {
-                                                showSnackBar(
-                                                  context,
-                                                  e.toString(),
-                                                  type: SnackBarType.error,
-                                                );
-                                              }
-                                            });
-                                          });
-                                        },
-                                  child: Text(context.l10n.requestAComputerAnalysis),
-                                );
-                              },
-                            );
-                          },
-                        );
-                      },
+                    child: FilledButton.tonal(
+                      onPressed: ref.watch(authControllerProvider) == null
+                          ? () => showSnackBar(context, context.l10n.youNeedAnAccountToDoThat)
+                          : () async {
+                              try {
+                                await onRequestStudyAnalysis!();
+                              } catch (error) {
+                                if (context.mounted) {
+                                  showSnackBar(context, error.toString(), type: SnackBarType.error);
+                                }
+                              }
+                            },
+                      child: Text(context.l10n.requestAComputerAnalysis),
+                    ),
+                  ),
+                )
+              else
+                const Center(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 16.0, horizontal: 24.0),
+                    child: Text(
+                      'No server analysis is available for this game.',
+                      textAlign: TextAlign.center,
                     ),
                   ),
                 ),

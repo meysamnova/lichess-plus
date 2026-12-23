@@ -77,17 +77,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mobileClearMoves => '수 지우기';
 
   @override
-  String get mobileCodeExpiresMessage => '코드는 5분 뒤 만료되고 한 번만 사용할 수 있습니다.';
-
-  @override
-  String get mobileCodeFieldLabel => '코드';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return '코드의 길이는 $param자입니다.';
-  }
-
-  @override
   String get mobileCopied => '복사 완료.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => '네트워크 로그';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return '만약 $param1 주소와 일치하는 계정이 있다면, 이메일로 길이 $param2의 문자열 코드가 보내졌습니다. 수신함을 확인하고 아래에 코드를 입력하세요.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => '유효하지 않거나 만료된 코드입니다.';
 
   @override
   String get mobileLocalDatabaseSize => '로컬 데이터베이스 크기';
@@ -321,9 +302,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mobileSelectAStudy => '연구 선택';
 
   @override
-  String get mobileSendMeACode => '코드 보내기';
-
-  @override
   String get mobileServerAnalysis => '서버 분석';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mobileShowResult => '결과 표시';
 
   @override
-  String get mobileSignInWithBrowser => '브라우저로 로그인';
-
-  @override
-  String get mobileSignInWithEmail => '이메일로 로그인';
-
-  @override
   String get mobileSimpleDelay => '단순 지연 방식';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mobileWatchTab => '중계';
-
-  @override
-  String get mobileWeWillEmailYouCode => '로그인할 수 있는 코드를 이메일로 보내드리겠습니다.';
 
   @override
   String get mobileYouCannotChallengeYourself => '본인에게는 도전할 수 없습니다';

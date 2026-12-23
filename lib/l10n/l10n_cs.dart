@@ -77,17 +77,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get mobileClearMoves => 'Vymazat tahy';
 
   @override
-  String get mobileCodeExpiresMessage => 'Kód vyprší za 5 minut a lze ho použít pouze jednou.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Kód';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'Kód má $param znaků.';
-  }
-
-  @override
   String get mobileCopied => 'Zkopírováno.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Síťové záznamy';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Pokud účtu odpovídá adresa $param1, byl na ni odeslán kód o délce $param2 znaků. Zkontrolujte doručenou poštu a zadejte kód níže.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'Tento kód je neplatný nebo vypršela jeho platnost.';
 
   @override
   String get mobileLocalDatabaseSize => 'Velikost místní databáze';
@@ -321,9 +302,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get mobileSelectAStudy => 'Vybrat studii';
 
   @override
-  String get mobileSendMeACode => 'Pošlete mi kód';
-
-  @override
   String get mobileServerAnalysis => 'Analýza na serveru';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get mobileShowResult => 'Zobrazit výsledky';
 
   @override
-  String get mobileSignInWithBrowser => 'Přihlásit se přes prohlížeč';
-
-  @override
-  String get mobileSignInWithEmail => 'Přihlásit se přes e-mail';
-
-  @override
   String get mobileSimpleDelay => 'Jednoduché zpoždění';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Sledovat';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'Zašleme vám kód e-mailem, se kterým se můžete přihlásit.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'Nemůžete vyzvat sám sebe';

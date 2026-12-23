@@ -77,17 +77,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get mobileClearMoves => 'Usuń ruchy';
 
   @override
-  String get mobileCodeExpiresMessage => 'Kod wygasa po 5 minutach i może być użyty tylko raz.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Kod';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'Kod ma $param znaków długości.';
-  }
-
-  @override
   String get mobileCopied => 'Skopiowane.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Logi sieciowe';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Jeśli konto pasuje do $param1, kod $param2 został do niego wysłany. Sprawdź swoją skrzynkę odbiorczą i wprowadź kod poniżej.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'Ten kod jest nieprawidłowy lub wygasł.';
 
   @override
   String get mobileLocalDatabaseSize => 'Rozmiar lokalnej bazy danych';
@@ -321,9 +302,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get mobileSelectAStudy => 'Wybierz opracowanie';
 
   @override
-  String get mobileSendMeACode => 'Wyślij mi kod';
-
-  @override
   String get mobileServerAnalysis => 'Analiza na serwerze';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get mobileShowResult => 'Pokaż wynik';
 
   @override
-  String get mobileSignInWithBrowser => 'Zaloguj się w przeglądarce';
-
-  @override
-  String get mobileSignInWithEmail => 'Zaloguj się za pomocą adresu e-mail';
-
-  @override
   String get mobileSimpleDelay => 'Proste opóźnienie';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Oglądaj';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'Wyślemy Ci kod do zalogowania.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'Nie możesz rzucić wyzwania samemu sobie';

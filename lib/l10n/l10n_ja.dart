@@ -77,17 +77,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mobileClearMoves => '手をクリアする';
 
   @override
-  String get mobileCodeExpiresMessage => 'コードは 5 分後に期限切れになり、使えるのは一度だけです。';
-
-  @override
-  String get mobileCodeFieldLabel => 'コード';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'コードは $param 文字です。';
-  }
-
-  @override
   String get mobileCopied => 'コピーしました。';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'ネットワークログ';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'アカウントが $param1 と一致していれば $param2 文字のコードが送られています。受信箱を確認し、以下にコードを入力してください。';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'コードが無効か期限切れです。';
 
   @override
   String get mobileLocalDatabaseSize => 'ローカルデータベース容量';
@@ -321,9 +302,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mobileSelectAStudy => '研究を選択';
 
   @override
-  String get mobileSendMeACode => 'コードを送ってもらう';
-
-  @override
   String get mobileServerAnalysis => 'サーバ解析';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mobileShowResult => '結果を表示';
 
   @override
-  String get mobileSignInWithBrowser => 'ブラウザでサインイン';
-
-  @override
-  String get mobileSignInWithEmail => 'メールアドレスでサインイン';
-
-  @override
   String get mobileSimpleDelay => '単純なディレイ';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mobileWatchTab => '見る';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'サインインのためのコードをメールで送ります。';
 
   @override
   String get mobileYouCannotChallengeYourself => '自分にはチャレンジできません';

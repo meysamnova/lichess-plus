@@ -77,17 +77,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get mobileClearMoves => 'Очистити ходи';
 
   @override
-  String get mobileCodeExpiresMessage => 'Код діє протягом 5 хвилин і може бути використаний лише один раз.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Код';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'Довжина коду становить $param символів.';
-  }
-
-  @override
   String get mobileCopied => 'Скопійовано.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Журнал мережі';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Якщо обліковий запис збігається з %1\\(s, на нього було надіслано код із \\%2\\)s символів. Перевірте свою поштову скриньку та введіть код нижче.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'Цей код недійсний або його термін дії закінчився.';
 
   @override
   String get mobileLocalDatabaseSize => 'Розмір локальної бази даних';
@@ -321,9 +302,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get mobileSelectAStudy => 'Вибір дослідження';
 
   @override
-  String get mobileSendMeACode => '• \nНадіслати мені код\n';
-
-  @override
   String get mobileServerAnalysis => 'Аналіз на сервері';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get mobileShowResult => 'Показати результат';
 
   @override
-  String get mobileSignInWithBrowser => 'Увійти через браузер';
-
-  @override
-  String get mobileSignInWithEmail => 'Увійти через пошту  (або: Увійти за допомогою електронної пошти)';
-
-  @override
   String get mobileSimpleDelay => 'Проста затримка';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Дивитися';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'Ми надішлемо вам код для входу на електронну пошту.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'Не можна кидати виклик собі';

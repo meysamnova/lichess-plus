@@ -77,17 +77,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get mobileClearMoves => 'Clear moves';
 
   @override
-  String get mobileCodeExpiresMessage => 'Ο κωδικός λήγει μετά από 5 λεπτά και μπορεί να χρησιμοποιηθεί μόνο μία φορά.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Κωδικός';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'Ο κωδικός πρέπει να έχει $param χαρακτήρες.';
-  }
-
-  @override
   String get mobileCopied => 'Αντιγράφηκε.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Αρχεία καταγραφής δικτύου';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Αν ένας λογαριασμός αντιστοιχεί σε $param1, στάλθηκε κωδικός χαρακτήρων $param2. Ελέγξτε τα εισερχόμενά σας και εισαγάγετε τον κωδικό παρακάτω.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'Αυτός ο κωδικός δεν είναι έγκυρος ή έχει λήξει.';
 
   @override
   String get mobileLocalDatabaseSize => 'Μέγεθος τοπικής βάσης δεδομένων';
@@ -321,9 +302,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get mobileSelectAStudy => 'Επιλογή μελέτης';
 
   @override
-  String get mobileSendMeACode => 'Αποστολή κωδικού';
-
-  @override
   String get mobileServerAnalysis => 'Ανάλυση στον διακομιστή';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get mobileShowResult => 'Εμφάνιση αποτελέσματος';
 
   @override
-  String get mobileSignInWithBrowser => 'Συνδεθείτε με τον φυλλομετρητή';
-
-  @override
-  String get mobileSignInWithEmail => 'Συνδεθείτε με ένα email';
-
-  @override
   String get mobileSimpleDelay => 'Απλή καθυστέρηση';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Δείτε';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'Θα σας στείλουμε ένα email με τον κωδικό σύνδεσης.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'Δεν μπορείτε να προκαλέσετε τον εαυτό σας';

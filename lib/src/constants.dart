@@ -15,11 +15,6 @@ const kLichessWSHost = String.fromEnvironment(
       : kLichessHost,
 );
 
-const kLichessWSSecret = String.fromEnvironment(
-  'LICHESS_WS_SECRET',
-  defaultValue: 'somethingElseInProd',
-);
-
 const kLichessCDNHost = String.fromEnvironment(
   'LICHESS_CDN_HOST',
   defaultValue: 'https://lichess.org',
@@ -40,9 +35,10 @@ const kLichessExternalEngineEndpoint = String.fromEnvironment(
   defaultValue: 'https://engine.lichess.ovh',
 );
 
+/// Scheme retained for existing app widget/deep links; OAuth uses its own fork-specific scheme.
 const kLichessCustomUriSchemeName = 'org.lichess.mobile';
 
-const kLichessClientId = 'lichess_mobile';
+const kLichessClientId = 'lichess-plus';
 
 const kSRIStorageKey = 'socket_random_identifier';
 

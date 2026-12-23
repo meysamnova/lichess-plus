@@ -77,17 +77,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mobileClearMoves => 'مسح النقلات';
 
   @override
-  String get mobileCodeExpiresMessage => 'تنتهي صَلاحِيَة الرمز بعد 5 دقائق، ولا يمكن استخدامه إلا مرة واحدة.';
-
-  @override
-  String get mobileCodeFieldLabel => 'الرمز';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'يتكون الرمز من $param أحرف.';
-  }
-
-  @override
   String get mobileCopied => 'تم النسخ.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'سجلات الشبكة';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'إذا كان هناك حساب يطابق $param1، فقد أُرسل إليه رمز مكوّن من $param2 أحرف. تحقّق من صندوق الوارد وأدخل الرمز أدناه.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'هذا الرمز غير صالح أو انتهت صلاحيته.';
 
   @override
   String get mobileLocalDatabaseSize => 'حجم قاعدة البيانات المحلية';
@@ -321,9 +302,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mobileSelectAStudy => 'اختر دراسة';
 
   @override
-  String get mobileSendMeACode => 'أرسل لي رمزًا';
-
-  @override
   String get mobileServerAnalysis => 'تحليل الخادم';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mobileShowResult => 'إظهار النتيجة';
 
   @override
-  String get mobileSignInWithBrowser => 'تسجيل الدخول باستخدام المتصفح';
-
-  @override
-  String get mobileSignInWithEmail => 'تسجيل الدخول باستخدام البريد الإلكتروني';
-
-  @override
   String get mobileSimpleDelay => 'تأخير بسيط';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'شاهد';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'سنرسل إليك رمزًا عبر البريد الإلكتروني لتسجيل الدخول.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'لا يمكنك تحدّي نفسك';

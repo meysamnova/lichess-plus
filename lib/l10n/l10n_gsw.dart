@@ -77,17 +77,6 @@ class AppLocalizationsGsw extends AppLocalizations {
   String get mobileClearMoves => 'Züg lösche';
 
   @override
-  String get mobileCodeExpiresMessage => 'De Code funzt nu 5 Minute und cha nu eimal benutzt werde.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Code';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'The Code isch $param Zeiche lang.';
-  }
-
-  @override
   String get mobileCopied => 'Kopiert.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsGsw extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Netzwerch Protokoll';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Falls es Konto mit $param1, überein stimmt, isch en $param2-schtellige Code a das Konto g\'schickt worde. Bitte überprüef din Poschtigang und Tipp de Code une ine.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'De Code isch ungültig oder abgloffe.';
 
   @override
   String get mobileLocalDatabaseSize => 'Lokali Datäbank Grössi';
@@ -321,9 +302,6 @@ class AppLocalizationsGsw extends AppLocalizations {
   String get mobileSelectAStudy => 'Wähl e Schtudie';
 
   @override
-  String get mobileSendMeACode => 'Schick mer en Code';
-
-  @override
   String get mobileServerAnalysis => 'Server Analyse';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsGsw extends AppLocalizations {
   String get mobileShowResult => 'Zeig Resultat';
 
   @override
-  String get mobileSignInWithBrowser => 'Im Browser amälde';
-
-  @override
-  String get mobileSignInWithEmail => 'Mit E-Mail amälde';
-
-  @override
   String get mobileSimpleDelay => 'Eifachi Verzögerig';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsGsw extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Luege';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'Mir schicked dir per Mail en Code zum Ilogge.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'Du chasch dich nöd sälber use fordere';

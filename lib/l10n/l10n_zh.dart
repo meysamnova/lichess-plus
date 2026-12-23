@@ -77,17 +77,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileClearMoves => '清空着法记录';
 
   @override
-  String get mobileCodeExpiresMessage => '验证码 5 分钟后过期，且只能使用一次。';
-
-  @override
-  String get mobileCodeFieldLabel => '验证码';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return '验证码长度为 $param 个字符。';
-  }
-
-  @override
   String get mobileCopied => '复制成功！';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => '网络日志';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return '如果账户与 $param1 匹配，系统已向该账户发送了一个 $param2 位验证码。请检查您的收件箱并在下方输入验证码。';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => '验证码无效或已过期！';
 
   @override
   String get mobileLocalDatabaseSize => '本地数据库大小';
@@ -321,9 +302,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileSelectAStudy => '选择研习';
 
   @override
-  String get mobileSendMeACode => '向我发送验证码';
-
-  @override
   String get mobileServerAnalysis => '服务器分析';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileShowResult => '显示结果';
 
   @override
-  String get mobileSignInWithBrowser => '使用浏览器登录';
-
-  @override
-  String get mobileSignInWithEmail => '使用邮箱登录';
-
-  @override
   String get mobileSimpleDelay => '简单延时';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mobileWatchTab => '观看';
-
-  @override
-  String get mobileWeWillEmailYouCode => '我们将通过邮件向您发送用于登录的验证码。';
 
   @override
   String get mobileYouCannotChallengeYourself => '您无法向自己发起挑战';
@@ -7806,9 +7775,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobileClearButton => '清除';
 
   @override
-  String get mobileCodeFieldLabel => '驗證碼';
-
-  @override
   String get mobileCopied => '已複製。';
 
   @override
@@ -7874,14 +7840,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get mobileHomeTab => '首頁';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return '如果帳號與 $param1 相符，系统已發送了 $param2 位驗證碼至該電子信箱。請檢查您的收件箱並在下方輸入該驗證碼。';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => '驗證碼無效或已過期。';
 
   @override
   String get mobileMoveOnRelease => '在手指鬆開時移動該棋子';
@@ -8019,9 +7977,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get mobileSelectAStudy => '選擇研究';
-
-  @override
-  String get mobileSendMeACode => '發送驗證碼';
 
   @override
   String get mobileServerAnalysis => '伺服器分析';

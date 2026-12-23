@@ -188,8 +188,8 @@ class _AccountMenuScreenState()
                     ListTile(
                       leading: const Icon(Icons.person_add_outlined),
                       title: const Text('Add account'),
-                      enabled: isOnline && signInState is! MutationPending,
-                      onTap: () => showSignInOptions(context, ref),
+                      enabled: signInState is! MutationPending,
+                      onTap: () => startSignIn(ref),
                     ),
                     switch (signOutState) {
                       MutationPending() => const ListTile(
@@ -239,12 +239,10 @@ class _AccountMenuScreenState()
           else ...[
             Center(
               child: FilledButton.tonal(
-                onPressed: isOnline
-                    ? switch (signInState) {
-                        MutationPending() => null,
-                        _ => () => showSignInOptions(context, ref),
-                      }
-                    : null,
+                onPressed: switch (signInState) {
+                  MutationPending() => null,
+                  _ => () => startSignIn(ref),
+                },
                 child: Text(context.l10n.signIn),
               ),
             ),

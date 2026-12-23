@@ -7,9 +7,12 @@ import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/network/http.dart';
+
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/view/account/account_menu.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
+import 'package:lichess_mobile/src/view/auth/sign_in_error.dart';
+import 'package:lichess_mobile/src/view/auth/sign_in_options.dart';
 import 'package:lichess_mobile/src/view/chesscom/chesscom_username.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:material_ui/material_ui.dart';
@@ -144,18 +147,19 @@ class _ChessComTabScreenState() extends ConsumerState<ChessComTabScreen> {
     _imports = _readImportsCache();
   }
 
+  void _onGameAction(_ChessComGame game, String username) {
+    if (ref.read(authControllerProvider) == null) {
+      startSignIn(ref);
+      return;
+    }
+    _analyse(game, username);
+  }
+
   Future<void> _analyse(_ChessComGame game, String username) async {
     if (_busy.contains(game.url)) return;
     final authUser = ref.read(authControllerProvider);
     if (authUser == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Sign in to your Lichess account first (account icon, top right). '
-            'Use "Sign in with an email" if browser sign-in fails.',
-          ),
-        ),
-      );
+      startSignIn(ref);
       return;
     }
     final cacheKey = '${username.toLowerCase()}|${game.url}';
@@ -200,6 +204,7 @@ class _ChessComTabScreenState() extends ConsumerState<ChessComTabScreen> {
     final username = ref.watch(chessComUsernameProvider);
     final gamesAsync = ref.watch(_chessComGamesProvider(username));
     final authUser = ref.watch(authControllerProvider);
+    ref.listen(signInMutation, (_, next) => showSignInErrorSnackBar(context, next));
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (bool didPop, _) {
@@ -276,10 +281,8 @@ class _ChessComTabScreenState() extends ConsumerState<ChessComTabScreen> {
                           padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
                           child: Text(
                             authUser == null
-                                ? '$username — sign in to Lichess first (account icon, top right; '
-                                      '"Sign in with an email" works if browser sign-in fails), '
-                                      'then tap Analyze.'
-                                : '$username — tap Analyze: the game is imported automatically. '
+                                ? '$username — sign in to Lichess, then tap Analyze.'
+                                : '$username — tap a game to import it and open its analysis. '
                                       'Existing server analysis is shown when available.',
                             style: Theme.of(context).textTheme.bodyMedium,
                           ),
@@ -302,16 +305,22 @@ class _ChessComTabScreenState() extends ConsumerState<ChessComTabScreen> {
                             '${game.timeClass} ${game.timeControl} • $date',
                           ),
                           trailing: FilledButton(
-                            onPressed: busy ? null : () => _analyse(game, username),
+                            onPressed: busy ? null : () => _onGameAction(game, username),
                             child: busy
                                 ? const SizedBox(
                                     width: 18,
                                     height: 18,
                                     child: CircularProgressIndicator(strokeWidth: 2),
                                   )
-                                : Text(imported == null ? 'Import & view' : 'View analysis'),
+                                : Text(
+                                    authUser == null
+                                        ? 'Sign in'
+                                        : imported == null
+                                        ? 'Import & view'
+                                        : 'View analysis',
+                                  ),
                           ),
-                          onTap: busy ? null : () => _analyse(game, username),
+                          onTap: busy ? null : () => _onGameAction(game, username),
                         ),
                       );
                     },

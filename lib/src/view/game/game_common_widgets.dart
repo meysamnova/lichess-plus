@@ -20,7 +20,7 @@ import 'package:share_plus/share_plus.dart';
 
 /// Opens a game screen for the given [LightExportedGame].
 ///
-/// Will open [GameScreen] if the game Id is a [GameFullId], otherwise [AnalysisScreen].
+/// Will open [GameScreen] for an ongoing game with a [GameFullId], otherwise [AnalysisScreen].
 ///
 /// If the game is not read supported, a snackbar is shown.
 void openGameScreen(
@@ -33,7 +33,7 @@ void openGameScreen(
 }) {
   if (game.variant.isReadSupported) {
     Navigator.of(context).pushHidingTabBar(
-      game.fullId != null
+      game.fullId != null && game.isOngoing
           ? GameScreen.buildRoute(
               source: ExistingGameSource(game.fullId!),
               loadingPosition: (

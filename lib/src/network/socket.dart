@@ -12,7 +12,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/binding/binding.dart';
 import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
-import 'package:lichess_mobile/src/model/auth/bearer.dart';
 import 'package:lichess_mobile/src/model/common/preloaded_data.dart';
 import 'package:lichess_mobile/src/model/common/socket.dart';
 import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
@@ -278,7 +277,7 @@ class SocketClient(
 
     final headers = {
       'User-Agent': makeUserAgent(packageInfo, deviceInfo, sri, authUser?.user),
-      if (authUser != null) 'Authorization': 'Bearer ${signBearerToken(authUser.token)}',
+      if (authUser != null) 'Authorization': 'Bearer ${authUser.token}',
     };
 
     nbConnectionAttempts++;

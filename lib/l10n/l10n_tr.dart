@@ -77,17 +77,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mobileClearMoves => 'Hamleleri temizle';
 
   @override
-  String get mobileCodeExpiresMessage => 'Kodun geçerlilik süresi 5 dakikadır ve yalnızca bir kez kullanılabilir.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Kod';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'Kod $param karakter uzunluğundadır.';
-  }
-
-  @override
   String get mobileCopied => 'Kopyalandı.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Bağlantı kayıtları';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Eğer bir hesap $param1 ile eşleşirse, o hesaba $param2 karakter uzunluğunda bir kod gönderilecektir. Gelen kutunuzu kontrol edin ve aşağıya kodu girin.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'Bu kod geçersiz veya süresi dolmuş.';
 
   @override
   String get mobileLocalDatabaseSize => 'Yerel veritabanı boyutu';
@@ -321,9 +302,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mobileSelectAStudy => 'Bir çalışma seçin';
 
   @override
-  String get mobileSendMeACode => 'Bana bir kod gönder';
-
-  @override
   String get mobileServerAnalysis => 'Sunucu analizi';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mobileShowResult => 'Sonucu göster';
 
   @override
-  String get mobileSignInWithBrowser => 'Tarayıcıyla giriş yap';
-
-  @override
-  String get mobileSignInWithEmail => 'E-posta ile giriş yap';
-
-  @override
   String get mobileSimpleDelay => 'Basit gecikme';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'İzle';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'Giriş yapmanız için size e-posta ile bir kod göndereceğiz.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'Kendinize meydan okuyamazsınız';

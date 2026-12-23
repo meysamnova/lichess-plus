@@ -77,17 +77,6 @@ class AppLocalizationsBe extends AppLocalizations {
   String get mobileClearMoves => 'Clear moves';
 
   @override
-  String get mobileCodeExpiresMessage => 'Тэрмін дзеяння кода — 5 хвілін. Код можна выкарыстаць толькі адзін раз.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Код';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'Код складаецца з $param сімвалаў.';
-  }
-
-  @override
   String get mobileCopied => 'Скапіравана.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Журналы сеткавых злучэнняў';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Калі ўліковы запіс з такімі данымі, як $param1, існуе, на яго быў адпраўлены код з $param2 сімвалаў. Праверце ўваходныя паведамленні і ўвядзіце код ніжэй.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'Гэты код няправільны або тэрмін яго дзеяння скончыўся.';
 
   @override
   String get mobileLocalDatabaseSize => 'Памер лакальнай базы даных';
@@ -321,9 +302,6 @@ class AppLocalizationsBe extends AppLocalizations {
   String get mobileSelectAStudy => 'Select a study';
 
   @override
-  String get mobileSendMeACode => 'Send me a code';
-
-  @override
   String get mobileServerAnalysis => 'Аналіз серверам';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsBe extends AppLocalizations {
   String get mobileShowResult => 'Паказаць вынік';
 
   @override
-  String get mobileSignInWithBrowser => 'Sign in with the browser';
-
-  @override
-  String get mobileSignInWithEmail => 'Sign in with an email';
-
-  @override
   String get mobileSimpleDelay => 'Simple delay';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Назіраць';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'We will email you a code to sign in with.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'You cannot challenge yourself';

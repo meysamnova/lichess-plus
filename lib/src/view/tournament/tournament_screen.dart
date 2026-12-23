@@ -1396,7 +1396,7 @@ class _BottomBarState() extends ConsumerState<_BottomBar> {
             icon: Icons.login,
             onTap: switch (signInState) {
               MutationPending() => null,
-              _ => () => showSignInOptions(context, ref),
+              _ => () => startSignIn(ref),
             },
           ),
       ],

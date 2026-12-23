@@ -77,17 +77,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get mobileClearMoves => 'Zetten wissen';
 
   @override
-  String get mobileCodeExpiresMessage => 'De code verloopt na 5 minuten en kan slechts één keer gebruikt worden.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Code';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'De code is $param tekens lang.';
-  }
-
-  @override
   String get mobileCopied => 'Gekopieerd.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Netwerk-logs';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Als een account overeenkomt met $param1, is er een code met $param2 tekens gestuurd. Controleer je postvak en voer de code hieronder in.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'Deze code is ongeldig of is verlopen.';
 
   @override
   String get mobileLocalDatabaseSize => 'Grootte van lokale databank';
@@ -321,9 +302,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get mobileSelectAStudy => 'Selecteer een studie';
 
   @override
-  String get mobileSendMeACode => 'Stuur me een code';
-
-  @override
   String get mobileServerAnalysis => 'Serveranalyse';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get mobileShowResult => 'Toon resultaat';
 
   @override
-  String get mobileSignInWithBrowser => 'Log in met de browser';
-
-  @override
-  String get mobileSignInWithEmail => 'Log in met een e-mailadres';
-
-  @override
   String get mobileSimpleDelay => 'Gewone vertraging';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Kijken';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'We sturen je een e-mail met een code om in te loggen.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'Je kunt jezelf niet uitdagen';

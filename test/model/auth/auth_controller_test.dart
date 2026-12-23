@@ -1,14 +1,15 @@
 import 'dart:async';
 
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
+import 'package:flutter_appauth/flutter_appauth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/db/secure_storage.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
+import 'package:lichess_mobile/src/model/auth/auth_repository.dart';
 import 'package:lichess_mobile/src/model/auth/auth_storage.dart';
-import 'package:lichess_mobile/src/model/auth/bearer.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/network/aggregator.dart';
@@ -21,6 +22,16 @@ import 'fake_auth_storage.dart';
 
 const _accountResponse =
     '{"id":"newuser","username":"newUser","createdAt":1290415680000,"seenAt":1290415680000,"perfs":{}}';
+
+class FakeFlutterAppAuth(final Future<AuthorizationTokenResponse> Function() onAuthorize)
+    implements FlutterAppAuth {
+  @override
+  Future<AuthorizationTokenResponse> authorizeAndExchangeCode(AuthorizationTokenRequest request) =>
+      onAuthorize();
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
 
 final _testUserProfile = User.fromServerJson({
   'id': 'testuser',
@@ -62,8 +73,6 @@ Future<ProviderContainer> _makeContainer({
           () => MockClient((request) {
             requests?.add(request);
             switch (request.url.path) {
-              case '/auth/mobile-code/bearer':
-                return mockResponse('newToken', 200);
               case '/api/account':
                 return mockResponse(_accountResponse, 200);
               case '/api/mobile/home' when homeResponse != null:
@@ -85,6 +94,12 @@ Future<ProviderContainer> _makeContainer({
           }),
         );
       }),
+      appAuthProvider: appAuthProvider.overrideWith(
+        (ref) => FakeFlutterAppAuth(
+          () async =>
+              AuthorizationTokenResponse('newToken', null, null, null, 'Bearer', null, null, null),
+        ),
+      ),
     },
   );
 
@@ -98,10 +113,8 @@ Future<ProviderContainer> _makeContainer({
   return container;
 }
 
-Future<void> _signInWithEmailCode(ProviderContainer container) {
-  return container
-      .read(authControllerProvider.notifier)
-      .signInWithEmailCode(username: 'newUser', email: 'new@lichess.org', code: 'xxxxxx');
+Future<void> _signInWithBrowser(ProviderContainer container) {
+  return container.read(authControllerProvider.notifier).signIn();
 }
 
 void main() {
@@ -109,7 +122,7 @@ void main() {
     test('signing in while signed in keeps the previous account', () async {
       final container = await _makeContainer(others: IList(const [_otherAuthUser]));
 
-      await _signInWithEmailCode(container);
+      await _signInWithBrowser(container);
 
       expect(container.read(authControllerProvider)?.user.id, const UserId('newuser'));
       expect(await const AuthStorage().read(), container.read(authControllerProvider));
@@ -127,7 +140,7 @@ void main() {
         ]),
       );
 
-      await _signInWithEmailCode(container);
+      await _signInWithBrowser(container);
 
       expect(container.read(authControllerProvider)?.token, 'newToken');
       expect(await const AuthStorage().readOthers(), isEmpty);
@@ -146,7 +159,7 @@ void main() {
         requests: requests,
       );
 
-      await _signInWithEmailCode(container);
+      await _signInWithBrowser(container);
       await pumpEventQueue();
 
       expect(
@@ -154,7 +167,7 @@ void main() {
           (r) =>
               r.method == 'DELETE' &&
               r.url.path == '/api/token' &&
-              r.headers['Authorization'] == 'Bearer ${signBearerToken('oldToken')}',
+              r.headers['Authorization'] == 'Bearer oldToken',
         ),
         hasLength(1),
       );
@@ -323,11 +336,11 @@ void main() {
         return account['token'] as String;
       }
 
-      expect(await readAccountToken(), signBearerToken(fakeAuthUser.token));
+      expect(await readAccountToken(), fakeAuthUser.token);
 
       await container.read(authControllerProvider.notifier).switchAccount(_anotherAuthUser);
 
-      expect(await readAccountToken(), signBearerToken(_anotherAuthUser.token));
+      expect(await readAccountToken(), _anotherAuthUser.token);
     });
 
     test('switchAccount to an expired session forgets the account', () async {
@@ -355,11 +368,21 @@ void main() {
       expect(await const AuthStorage().readOthers(), IList(const [_anotherAuthUser]));
     });
 
-    test('signOut without other accounts signs the user out', () async {
-      final container = await _makeContainer();
+    test('signOut revokes the token and clears local storage', () async {
+      final requests = <http.Request>[];
+      final container = await _makeContainer(requests: requests);
 
       await container.read(authControllerProvider.notifier).signOut();
 
+      expect(
+        requests.where(
+          (request) =>
+              request.method == 'DELETE' &&
+              request.url.path == '/api/token' &&
+              request.headers['Authorization'] == 'Bearer ${fakeAuthUser.token}',
+        ),
+        hasLength(1),
+      );
       expect(container.read(authControllerProvider), isNull);
       expect(await const AuthStorage().read(), isNull);
     });
@@ -413,7 +436,7 @@ void main() {
 
       expect(await const AuthStorage().readOthers(), isEmpty);
 
-      await _signInWithEmailCode(container);
+      await _signInWithBrowser(container);
 
       expect(container.read(authControllerProvider)?.user.id, const UserId('newuser'));
       expect(await const AuthStorage().readOthers(), IList(const [fakeAuthUser]));

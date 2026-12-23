@@ -27,7 +27,6 @@ import 'package:http/io_client.dart';
 import 'package:http/retry.dart';
 import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
-import 'package:lichess_mobile/src/model/auth/bearer.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/preloaded_data.dart';
 import 'package:lichess_mobile/src/model/log/http_log_storage.dart';
@@ -524,8 +523,7 @@ class LichessClient(final Client _inner, final Ref _ref) implements Client {
     final authUser = _ref.read(authControllerProvider);
 
     if (authUser != null && !request.headers.containsKey('Authorization')) {
-      final bearer = signBearerToken(authUser.token);
-      request.headers['Authorization'] = 'Bearer $bearer';
+      request.headers['Authorization'] = 'Bearer ${authUser.token}';
     }
     request.headers['User-Agent'] = makeUserAgent(
       _cachedPackageInfo,
@@ -804,8 +802,9 @@ class ServerException(
   final int statusCode,
   super.message,
   Uri super.url,
-  final Map<String, dynamic>? jsonError,
-) extends ClientException;
+  final Map<String, dynamic>? jsonError, {
+  final String responseBody = '',
+}) extends ClientException;
 
 /// Throws an error if [response] is not successful.
 void _checkResponseSuccess(Uri url, Response response) {
@@ -825,7 +824,7 @@ void _checkResponseSuccess(Uri url, Response response) {
       message = '$message: ${response.body}';
     }
   }
-  throw ServerException(response.statusCode, message, url, jsonError);
+  throw ServerException(response.statusCode, message, url, jsonError, responseBody: response.body);
 }
 
 /// Resolves a [url] without a host, such as `Uri(path: '/api/account')`, against the lichess server.

@@ -38,6 +38,20 @@ LightExportedGame makeGame({
 }
 
 void main() {
+  test('only created and started games are ongoing', () {
+    final ongoing = makeGame(
+      source: GameSource.lobby,
+      white: const Player(name: 'White'),
+    ).copyWith(status: GameStatus.started);
+    final finished = makeGame(
+      source: GameSource.lobby,
+      white: const Player(name: 'White'),
+    );
+
+    expect(ongoing.isOngoing, isTrue);
+    expect(finished.isOngoing, isFalse);
+  });
+
   group('GameListTile', () {
     testWidgets('imported game shows both players and no result icon', (tester) async {
       final app = await makeTestProviderScopeApp(

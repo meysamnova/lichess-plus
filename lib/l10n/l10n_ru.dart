@@ -77,17 +77,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mobileClearMoves => 'Очистить ходы';
 
   @override
-  String get mobileCodeExpiresMessage => 'Код истекает через 5 минут и может быть использован только один раз.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Код';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'Длина кода составляет $param символов.';
-  }
-
-  @override
   String get mobileCopied => 'Скопировано.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'История сетевых запросов';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Если аккаунт соответствует $param1, на нее был отправлен код из $param2 символов. Проверьте входящие сообщения и введите код ниже.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'Этот код недействителен или его срок действия истёк.';
 
   @override
   String get mobileLocalDatabaseSize => 'Размер локальной базы данных';
@@ -321,9 +302,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mobileSelectAStudy => 'Выберите Студию';
 
   @override
-  String get mobileSendMeACode => 'Отправить мне код';
-
-  @override
   String get mobileServerAnalysis => 'Анализ сервера';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mobileShowResult => 'Показать результат';
 
   @override
-  String get mobileSignInWithBrowser => 'Войти через браузер';
-
-  @override
-  String get mobileSignInWithEmail => 'Войти с помощью email';
-
-  @override
   String get mobileSimpleDelay => 'Обычная задержка';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Просмотр';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'Мы отправим код для входа на вашу электронную почту.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'Нельзя бросить вызов самому себе';

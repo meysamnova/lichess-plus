@@ -77,17 +77,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileClearMoves => 'Clear moves';
 
   @override
-  String get mobileCodeExpiresMessage => 'Kode berlaku selama 5 menit dan hanya bisa dipakai satu kali.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Kode';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'Kode terdiri dari $param karakter.';
-  }
-
-  @override
   String get mobileCopied => 'Disalin.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Log jaringan';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Jika ada akun yang cocok dengan $param1, kode $param2 karakter telah dikirim ke sana. Periksa kotak masuk Anda dan masukkan kode di bawah.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'Kode ini tidak valid atau sudah kedaluwarsa.';
 
   @override
   String get mobileLocalDatabaseSize => 'Ukuran basis data lokal';
@@ -321,9 +302,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileSelectAStudy => 'Pilih studi';
 
   @override
-  String get mobileSendMeACode => 'Kirimkan saya kode';
-
-  @override
   String get mobileServerAnalysis => 'Analisis Server';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileShowResult => 'Tampilkan hasil';
 
   @override
-  String get mobileSignInWithBrowser => 'Masuk melalui browser';
-
-  @override
-  String get mobileSignInWithEmail => 'Masuk dengan email';
-
-  @override
   String get mobileSimpleDelay => 'Penundaan sederhana';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Tonton';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'Kami akan mengirim kode masuk ke email Anda.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'Anda tidak bisa menantang diri sendiri';

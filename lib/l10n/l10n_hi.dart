@@ -77,17 +77,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mobileClearMoves => 'Clear moves';
 
   @override
-  String get mobileCodeExpiresMessage => 'कोड 5 मिनट बाद अमान्य हो जायेगा, और केवल एक बार इस्तेमाल हो सकता है।';
-
-  @override
-  String get mobileCodeFieldLabel => 'कोड';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'The code is $param characters long.';
-  }
-
-  @override
   String get mobileCopied => 'Copied.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Network logs';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'If an account matches $param1, a $param2 character code was sent to it. Check your inbox and enter the code below.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'This code is invalid or has expired.';
 
   @override
   String get mobileLocalDatabaseSize => 'Local database size';
@@ -321,9 +302,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mobileSelectAStudy => 'Select a study';
 
   @override
-  String get mobileSendMeACode => 'Send me a code';
-
-  @override
   String get mobileServerAnalysis => 'सर्वर विश्लेषण';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mobileShowResult => 'रिजल्ट दिखाएं';
 
   @override
-  String get mobileSignInWithBrowser => 'Sign in with the browser';
-
-  @override
-  String get mobileSignInWithEmail => 'Sign in with an email';
-
-  @override
   String get mobileSimpleDelay => 'Simple delay';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'टीवी';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'We will email you a code to sign in with.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'आप खुद को चुनौती नहीं दे सकते';

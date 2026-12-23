@@ -595,7 +595,7 @@ class const _SignInWidget() extends ConsumerWidget {
     return FilledButton(
       onPressed: switch (signInState) {
         MutationPending() => null,
-        _ => () => showSignInOptions(context, ref),
+        _ => () => startSignIn(ref),
       },
       child: Text(context.l10n.signIn),
     );

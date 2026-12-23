@@ -77,17 +77,6 @@ class AppLocalizationsEu extends AppLocalizations {
   String get mobileClearMoves => 'Garbitu jokaldiak';
 
   @override
-  String get mobileCodeExpiresMessage => 'Kodea 5 minutu igaro ondoren iraungitzen da eta behin bakarrik erabil daiteke.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Kodea';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'Kodeak $param karaktere ditu.';
-  }
-
-  @override
   String get mobileCopied => 'Kopiatuta.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Sarearen erregistroak';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Kontu bat $param1 helbidearekin bat badator, $param2 karaktereko kodea bidali zaio. Begiratu sarrera-ontzia eta sartu kodea behean.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'Kode hau baliogabea da edo iraungi egin da.';
 
   @override
   String get mobileLocalDatabaseSize => 'Tokiko datu-basearen tamaina';
@@ -321,9 +302,6 @@ class AppLocalizationsEu extends AppLocalizations {
   String get mobileSelectAStudy => 'Hautatu azterlan bat';
 
   @override
-  String get mobileSendMeACode => 'Bidali kodea';
-
-  @override
   String get mobileServerAnalysis => 'Zerbitzariaren analisia';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsEu extends AppLocalizations {
   String get mobileShowResult => 'Erakutsi emaitza';
 
   @override
-  String get mobileSignInWithBrowser => 'Hasi saioa nabigatzailearekin';
-
-  @override
-  String get mobileSignInWithEmail => 'Hasi saioa emailarekin';
-
-  @override
   String get mobileSimpleDelay => 'Atzerapen sinplea';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Ikusi';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'Kode bat bidaliko dizugu emailez, harekin saioa hasteko.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'Ezin diozu zeure buruari erronkarik egin';

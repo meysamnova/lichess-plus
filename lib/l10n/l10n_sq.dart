@@ -77,17 +77,6 @@ class AppLocalizationsSq extends AppLocalizations {
   String get mobileClearMoves => 'Spastroji lëvizjet';
 
   @override
-  String get mobileCodeExpiresMessage => 'Kodi skadon pas 5 minutash dhe mund të përdoret vetëm një herë.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Kod';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'Kodi është $param shenja i gjatë.';
-  }
-
-  @override
   String get mobileCopied => 'U kopjua.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Regjistra rrjeti';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Nëse një llogari ka përkim me $param1, te ajo u dërgua një kod me $param2 shenja. Kontrolloni te të marrët tuaj dhe jepni më poshtë kodin.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'Ky kod është i pavlefshëm, ose ka skaduar.';
 
   @override
   String get mobileLocalDatabaseSize => 'Madhësi baze vendore të dhënash';
@@ -321,9 +302,6 @@ class AppLocalizationsSq extends AppLocalizations {
   String get mobileSelectAStudy => 'Përzgjidhni një studim';
 
   @override
-  String get mobileSendMeACode => 'Dërgomëni një kod';
-
-  @override
   String get mobileServerAnalysis => 'Analizë shërbyesi';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsSq extends AppLocalizations {
   String get mobileShowResult => 'Shfaq përfundimin';
 
   @override
-  String get mobileSignInWithBrowser => 'Hyni me shfletuesin';
-
-  @override
-  String get mobileSignInWithEmail => 'Hyni me një email';
-
-  @override
   String get mobileSimpleDelay => 'Vonesë e thjeshtë';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Shiheni';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'Do t’ju dërgojmë me email një kod që të bëni hyrjen me të.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'S’mund t’i jepni sfidë vetes';

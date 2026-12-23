@@ -77,17 +77,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get mobileClearMoves => 'Tyhjennä siirrot';
 
   @override
-  String get mobileCodeExpiresMessage => 'Koodi vanhenee 5 minuutissa ja on kertakäyttöinen.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Koodi';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'Koodi on $param-merkkinen.';
-  }
-
-  @override
   String get mobileCopied => 'Kopioitu.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Verkon lokit';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Jos $param1 täsmää käyttäjätiliin, $param2-merkkinen koodi lähetettiin. Kurkkaa sähköpostisi ja syötä koodi alle.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'Koodi ei kelpaa tai on vanhentunut.';
 
   @override
   String get mobileLocalDatabaseSize => 'Paikallisen tietokannan koko';
@@ -321,9 +302,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get mobileSelectAStudy => 'Valitse tutkielma';
 
   @override
-  String get mobileSendMeACode => 'Lähetä minulle koodi';
-
-  @override
   String get mobileServerAnalysis => 'Palvelinanalyysi';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get mobileShowResult => 'Näytä lopputulos';
 
   @override
-  String get mobileSignInWithBrowser => 'Kirjaudu selaimella';
-
-  @override
-  String get mobileSignInWithEmail => 'Kirjaudu sähköpostilla';
-
-  @override
   String get mobileSimpleDelay => 'Yksinkertainen viive';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Seuraa';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'Lähetämme sähköpostiisi koodin, jolla voit kirjautua.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'Et voi haastaa itseäsi';

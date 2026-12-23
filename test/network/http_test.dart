@@ -7,7 +7,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
-import 'package:lichess_mobile/src/model/auth/bearer.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/preloaded_data.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
@@ -257,6 +256,15 @@ void main() {
           throwsA(isA<ServerException>().having((e) => e.statusCode, 'statusCode', 403)),
         );
       }
+
+      await expectLater(
+        client.read(Uri(path: '/will/return/500')),
+        throwsA(
+          isA<ServerException>()
+              .having((e) => e.statusCode, 'statusCode', 500)
+              .having((e) => e.responseBody, 'responseBody', '500'),
+        ),
+      );
     });
 
     test('readNdJsonStream handles split lines and multiple lines per chunk', () async {
@@ -346,7 +354,7 @@ void main() {
       );
     });
 
-    test('adds a signed bearer token when a authUser is available the request', () async {
+    test('adds a standard bearer token when an authUser is available', () async {
       final container = await makeContainer(
         overrides: {
           httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
@@ -372,7 +380,7 @@ void main() {
         isA<http.BaseRequest>().having(
           (r) => r.headers['Authorization'],
           'Authorization',
-          'Bearer ${signBearerToken('test-token')}',
+          'Bearer test-token',
         ),
       );
     });
@@ -427,7 +435,7 @@ void main() {
             isA<http.BaseRequest>().having(
               (r) => r.headers['Authorization'],
               'Authorization',
-              'Bearer ${signBearerToken('test-token')}',
+              'Bearer test-token',
             ),
           );
 
@@ -438,64 +446,67 @@ void main() {
       },
     );
 
-    test('when receiving a 401, will test authUser token and keep authUser if still valid', () async {
-      int nbTokenTestRequests = 0;
-      final container = await makeContainer(
-        overrides: {
-          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
-            return FakeHttpClientFactory(() => FakeClient());
-          }),
-          sessionlessClientProvider: sessionlessClientProvider.overrideWith((ref) {
-            return SessionlessClient(
-              MockClient((request) async {
-                if (request.url.path == '/api/token/test') {
-                  nbTokenTestRequests++;
-                  final token = request.body.split(',')[0];
-                  final response =
-                      '{"$token": {"userId": "test-user-id","scope": "web:mobile", "expires":1760704968038}}';
-                  return http.Response(response, 200);
-                }
-                return http.Response('', 404);
-              }),
-              packageInfo: ref.read(preloadedDataProvider).requireValue.packageInfo,
-              deviceInfo: ref.read(preloadedDataProvider).requireValue.deviceInfo,
-              sri: ref.read(preloadedDataProvider).requireValue.sri,
-            );
-          }),
-        },
-        authUser: const AuthUser(
-          token: 'test-token',
-          user: LightUser(id: UserId('test-user-id'), name: 'test-username'),
-        ),
-      );
-
-      fakeAsync((async) {
-        final authUser = container.read(authControllerProvider);
-        expect(authUser, isNotNull);
-
-        final client = container.read(lichessClientProvider);
-        try {
-          client.get(Uri(path: '/will/return/401'));
-        } on ServerException catch (_) {}
-
-        async.flushMicrotasks();
-
-        final requests = FakeClient.verifyRequests();
-        expect(requests.length, 1);
-        expect(
-          requests.first,
-          isA<http.BaseRequest>().having(
-            (r) => r.headers['Authorization'],
-            'Authorization',
-            'Bearer ${signBearerToken('test-token')}',
+    test(
+      'when receiving a 401, will test authUser token and keep authUser if still valid',
+      () async {
+        int nbTokenTestRequests = 0;
+        final container = await makeContainer(
+          overrides: {
+            httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
+              return FakeHttpClientFactory(() => FakeClient());
+            }),
+            sessionlessClientProvider: sessionlessClientProvider.overrideWith((ref) {
+              return SessionlessClient(
+                MockClient((request) async {
+                  if (request.url.path == '/api/token/test') {
+                    nbTokenTestRequests++;
+                    final token = request.body.split(',')[0];
+                    final response =
+                        '{"$token": {"userId": "test-user-id", "expires":1760704968038}}';
+                    return http.Response(response, 200);
+                  }
+                  return http.Response('', 404);
+                }),
+                packageInfo: ref.read(preloadedDataProvider).requireValue.packageInfo,
+                deviceInfo: ref.read(preloadedDataProvider).requireValue.deviceInfo,
+                sri: ref.read(preloadedDataProvider).requireValue.sri,
+              );
+            }),
+          },
+          authUser: const AuthUser(
+            token: 'test-token',
+            user: LightUser(id: UserId('test-user-id'), name: 'test-username'),
           ),
         );
 
-        expect(nbTokenTestRequests, 1);
+        fakeAsync((async) {
+          final authUser = container.read(authControllerProvider);
+          expect(authUser, isNotNull);
 
-        expect(container.read(authControllerProvider), equals(authUser));
-      });
-    });
+          final client = container.read(lichessClientProvider);
+          try {
+            client.get(Uri(path: '/will/return/401'));
+          } on ServerException catch (_) {}
+
+          async.flushMicrotasks();
+
+          final requests = FakeClient.verifyRequests();
+          expect(requests.length, 1);
+          expect(
+            requests.first,
+            isA<http.BaseRequest>().having(
+              (r) => r.headers['Authorization'],
+              'Authorization',
+              'Bearer test-token',
+            ),
+          );
+
+          expect(nbTokenTestRequests, 1);
+
+          expect(container.read(authControllerProvider), equals(authUser));
+        });
+      },
+    );
   });
 
   group('SessionlessClient user agent', () {

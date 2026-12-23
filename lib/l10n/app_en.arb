@@ -28,16 +28,6 @@
   "mobileChooseCustomBackground": "Choose a custom background",
   "mobileClearButton": "Clear",
   "mobileClearMoves": "Clear moves",
-  "mobileCodeExpiresMessage": "The code expires after 5 minutes and can only be used once.",
-  "mobileCodeFieldLabel": "Code",
-  "mobileCodeLengthMessage": "The code is {param} characters long.",
-  "@mobileCodeLengthMessage": {
-    "placeholders": {
-      "param": {
-        "type": "String"
-      }
-    }
-  },
   "mobileCopied": "Copied.",
   "mobileCorrespondenceClearSavedMove": "Clear saved move",
   "mobileCustomizeButton": "Customize",
@@ -77,18 +67,6 @@
   "mobileHello": "Hello",
   "mobileHomeTab": "Home",
   "mobileHttpLogs": "Network logs",
-  "mobileIfAccountMatchesCodeSent": "If an account matches {param1}, a {param2} character code was sent to it. Check your inbox and enter the code below.",
-  "@mobileIfAccountMatchesCodeSent": {
-    "placeholders": {
-      "param1": {
-        "type": "String"
-      },
-      "param2": {
-        "type": "String"
-      }
-    }
-  },
-  "mobileInvalidOrExpiredLoginCode": "This code is invalid or has expired.",
   "mobileLocalDatabaseSize": "Local database size",
   "mobileMoveOnRelease": "Move on release",
   "mobileMoveOnReleaseSubtitle": "When moving a piece by tapping, the move is made when you lift your finger, letting you slide to change the destination square.",
@@ -144,7 +122,6 @@
   "mobileRecentSearches": "Recent searches",
   "mobileRemoveBookmark": "Remove bookmark",
   "mobileSelectAStudy": "Select a study",
-  "mobileSendMeACode": "Send me a code",
   "mobileServerAnalysis": "Server analysis",
   "mobileSettingsClockPosition": "Clock position",
   "mobileSettingsCustomBackgroundPresets": "Presets",
@@ -182,8 +159,6 @@
   "mobileShowEngineLines": "Show engine lines",
   "mobileShowEvaluationGauge": "Show evaluation gauge",
   "mobileShowResult": "Show result",
-  "mobileSignInWithBrowser": "Sign in with the browser",
-  "mobileSignInWithEmail": "Sign in with an email",
   "mobileSimpleDelay": "Simple delay",
   "mobileSmallBoard": "Small board",
   "mobileSomethingWentWrong": "Something went wrong.",
@@ -209,7 +184,6 @@
   "mobileViewLicenses": "View licences",
   "mobileWaitingForOpponentToJoin": "Waiting for opponent to join...",
   "mobileWatchTab": "Watch",
-  "mobileWeWillEmailYouCode": "We will email you a code to sign in with.",
   "mobileYouCannotChallengeYourself": "You cannot challenge yourself",
   "activityActivity": "Activity",
   "activityHostedALiveStream": "Hosted a live stream",

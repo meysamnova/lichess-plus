@@ -77,17 +77,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mobileClearMoves => 'Supprimer les coups';
 
   @override
-  String get mobileCodeExpiresMessage => 'Le code expire après 5 minutes et ne peut être utilisé qu\'une seule fois.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Code';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'Le code comporte $param caractères.';
-  }
-
-  @override
   String get mobileCopied => 'Copié.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Entrées de journal liées au réseau';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Si le compte correspond à $param1, un code de $param2 caractères a été envoyé à cette adresse. Vérifiez votre boîte de réception et entrez le code ci-dessous.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'Ce code est invalide ou a expiré.';
 
   @override
   String get mobileLocalDatabaseSize => 'Taille de la base de parties locale';
@@ -321,9 +302,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mobileSelectAStudy => 'Sélectionner une étude';
 
   @override
-  String get mobileSendMeACode => 'M\'envoyer un code';
-
-  @override
   String get mobileServerAnalysis => 'Analyse par le serveur';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mobileShowResult => 'Afficher le résultat';
 
   @override
-  String get mobileSignInWithBrowser => 'Se connecter avec le navigateur';
-
-  @override
-  String get mobileSignInWithEmail => 'Se connecter avec une adresse courriel';
-
-  @override
   String get mobileSimpleDelay => 'Délai simple';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Regarder';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'Nous vous enverrons un code par courriel pour vous connecter.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'Vous ne pouvez pas vous défier vous-même';

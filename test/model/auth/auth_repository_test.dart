@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/model/auth/auth_repository.dart';
-import 'package:lichess_mobile/src/model/auth/bearer.dart';
+import 'package:lichess_mobile/src/model/auth/auth_user.dart';
+import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 
 import '../../network/fake_http_client_factory.dart';
@@ -34,26 +36,6 @@ FlutterAppAuthUserCancelledException userCancelled() => FlutterAppAuthUserCancel
   platformErrorDetails: FlutterAppAuthPlatformErrorDetails(),
 );
 
-MockClient accountClient() => MockClient((request) {
-  switch (request.url.path) {
-    case '/api/account':
-      return mockResponse(_accountResponse, 200);
-    default:
-      return mockResponse('', 404);
-  }
-});
-
-/// Container for the email login flow, which needs no [FlutterAppAuth].
-Future<ProviderContainer> emailLoginContainer(MockClientHandler handler) {
-  return makeContainer(
-    overrides: {
-      httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
-        return FakeHttpClientFactory(() => MockClient(handler));
-      }),
-    },
-  );
-}
-
 Future<ProviderContainer> appAuthContainer(MockClient mockClient, FlutterAppAuth appAuth) {
   return makeContainer(
     overrides: {
@@ -69,7 +51,7 @@ void main() {
   group('AuthRepository.signIn', () {
     test('returns the authenticated user on success', () async {
       final container = await appAuthContainer(
-        accountClient(),
+        MockClient((_) => mockResponse(_accountResponse, 200)),
         FakeFlutterAppAuth((request) async => tokenResponse()),
       );
       final authUser = await container.read(authRepositoryProvider).signIn();
@@ -78,24 +60,44 @@ void main() {
       expect(authUser.user.name, 'test');
     });
 
-    test('requests the custom-scheme redirect URI', () async {
-      String? redirectUrl;
+    test('uses the public client, custom redirect and no secret or unsupported scopes', () async {
+      AuthorizationTokenRequest? tokenRequest;
       final container = await appAuthContainer(
-        accountClient(),
+        MockClient((_) => mockResponse(_accountResponse, 200)),
         FakeFlutterAppAuth((request) async {
-          redirectUrl = request.redirectUrl;
+          tokenRequest = request;
           return tokenResponse();
         }),
       );
       await container.read(authRepositoryProvider).signIn();
 
-      expect(redirectUrl, kOAuthRedirectUri);
-      expect(redirectUrl, startsWith('org.lichess.mobile://'));
+      expect(tokenRequest?.clientId, 'lichess-plus');
+      expect(tokenRequest?.redirectUrl, 'org.lichessplus.app://login-callback');
+      expect(tokenRequest?.clientSecret, isNull);
+      expect(tokenRequest?.scopes, isEmpty);
+    });
+
+    test('sends the raw access token when fetching the account', () async {
+      String? authorization;
+      final container = await appAuthContainer(
+        MockClient((request) {
+          if (request.url.path == '/api/account') {
+            authorization = request.headers['Authorization'];
+            return mockResponse(_accountResponse, 200);
+          }
+          return mockResponse('', 404);
+        }),
+        FakeFlutterAppAuth((request) async => tokenResponse()),
+      );
+
+      await container.read(authRepositoryProvider).signIn();
+
+      expect(authorization, 'Bearer test-token');
     });
 
     test('throws SignInCancelledException when the user cancels the auth session', () async {
       final container = await appAuthContainer(
-        accountClient(),
+        MockClient((_) => mockResponse('', 200)),
         FakeFlutterAppAuth((request) async => throw userCancelled()),
       );
 
@@ -107,7 +109,7 @@ void main() {
 
     test('rethrows non-cancellation errors', () async {
       final container = await appAuthContainer(
-        accountClient(),
+        MockClient((_) => mockResponse('', 200)),
         FakeFlutterAppAuth((request) async => throw Exception('authorization failed')),
       );
 
@@ -125,7 +127,7 @@ void main() {
 
     test('throws when no access token is returned', () async {
       final container = await appAuthContainer(
-        accountClient(),
+        MockClient((_) => mockResponse(_accountResponse, 200)),
         FakeFlutterAppAuth((request) async => tokenResponse(accessToken: null)),
       );
 
@@ -133,131 +135,33 @@ void main() {
     });
   });
 
-  group('AuthRepository.requestEmailLoginCode', () {
-    test('posts the email and username in the body', () async {
-      Uri? requestedUrl;
-      Map<String, String>? requestedBody;
-      final container = await emailLoginContainer((request) {
-        requestedUrl = request.url;
-        requestedBody = request.bodyFields;
-        return mockResponse('', 204);
-      });
-
-      await container
-          .read(authRepositoryProvider)
-          .requestEmailLoginCode(username: 'johndoe', email: 'johndoe@lichess.org');
-
-      expect(requestedUrl?.path, '/auth/mobile-code/email');
-      expect(requestedUrl?.hasQuery, isFalse);
-      expect(requestedBody, {'email': 'johndoe@lichess.org', 'username': 'johndoe'});
-    });
-
-    test('throws EmailLoginRateLimitException on 429', () async {
-      final container = await emailLoginContainer((request) => mockResponse('', 429));
-
-      await expectLater(
-        container
-            .read(authRepositoryProvider)
-            .requestEmailLoginCode(username: 'johndoe', email: 'johndoe@lichess.org'),
-        throwsA(isA<EmailLoginRateLimitException>()),
-      );
-    });
-
-    test('throws a ServerException on other errors', () async {
-      final container = await emailLoginContainer((request) => mockResponse('', 500));
-
-      await expectLater(
-        container
-            .read(authRepositoryProvider)
-            .requestEmailLoginCode(username: 'johndoe', email: 'johndoe@lichess.org'),
-        throwsA(isA<ServerException>()),
-      );
-    });
-  });
-
-  group('AuthRepository.signInWithEmailCode', () {
-    test('exchanges the code for a token and returns the authenticated user', () async {
-      Uri? requestedUrl;
-      Map<String, String>? requestedBody;
-      final container = await emailLoginContainer((request) {
-        switch (request.url.path) {
-          case '/auth/mobile-code/bearer':
-            requestedUrl = request.url;
-            requestedBody = request.bodyFields;
-            return mockResponse('lio_token', 200);
-          case '/api/account':
-            return mockResponse(_accountResponse, 200);
-          default:
-            return mockResponse('', 404);
-        }
-      });
-
-      final authUser = await container
-          .read(authRepositoryProvider)
-          .signInWithEmailCode(username: 'johndoe', email: 'johndoe@lichess.org', code: 'xxxxxx');
-
-      expect(requestedUrl?.hasQuery, isFalse);
-      expect(requestedBody, {
-        'email': 'johndoe@lichess.org',
-        'username': 'johndoe',
-        'code': 'xxxxxx',
-      });
-      expect(authUser.token, 'lio_token');
-      expect(authUser.user.name, 'test');
-    });
-
-    test('sends the signed token when fetching the account', () async {
+  group('AuthRepository.revokeToken', () {
+    test('deletes the token with a standard bearer header', () async {
+      String? method;
+      String? path;
       String? authorization;
-      final container = await emailLoginContainer((request) {
-        switch (request.url.path) {
-          case '/auth/mobile-code/bearer':
-            return mockResponse('lio_token', 200);
-          case '/api/account':
-            authorization = request.headers['Authorization'];
-            return mockResponse(_accountResponse, 200);
-          default:
-            return mockResponse('', 404);
-        }
-      });
+      final container = await appAuthContainer(
+        MockClient((request) {
+          method = request.method;
+          path = request.url.path;
+          authorization = request.headers['Authorization'];
+          return mockResponse('', 204);
+        }),
+        FakeFlutterAppAuth((request) async => tokenResponse()),
+      );
 
       await container
           .read(authRepositoryProvider)
-          .signInWithEmailCode(username: 'johndoe', email: 'johndoe@lichess.org', code: 'xxxxxx');
+          .revokeToken(
+            const AuthUser(
+              token: 'revoke-token',
+              user: LightUser(id: UserId('test'), name: 'test'),
+            ),
+          );
 
-      expect(authorization, 'Bearer ${signBearerToken('lio_token')}');
-    });
-
-    test('throws InvalidEmailLoginCodeException on 404', () async {
-      final container = await emailLoginContainer((request) => mockResponse('', 404));
-
-      await expectLater(
-        container
-            .read(authRepositoryProvider)
-            .signInWithEmailCode(username: 'johndoe', email: 'johndoe@lichess.org', code: 'expire'),
-        throwsA(isA<InvalidEmailLoginCodeException>()),
-      );
-    });
-
-    test('throws EmailLoginRateLimitException on 429', () async {
-      final container = await emailLoginContainer((request) => mockResponse('', 429));
-
-      await expectLater(
-        container
-            .read(authRepositoryProvider)
-            .signInWithEmailCode(username: 'johndoe', email: 'johndoe@lichess.org', code: 'xxxxxx'),
-        throwsA(isA<EmailLoginRateLimitException>()),
-      );
-    });
-
-    test('throws when the response body holds no token', () async {
-      final container = await emailLoginContainer((request) => mockResponse('  ', 200));
-
-      await expectLater(
-        container
-            .read(authRepositoryProvider)
-            .signInWithEmailCode(username: 'johndoe', email: 'johndoe@lichess.org', code: 'xxxxxx'),
-        throwsA(isA<Exception>()),
-      );
+      expect(method, 'DELETE');
+      expect(path, '/api/token');
+      expect(authorization, 'Bearer revoke-token');
     });
   });
 }

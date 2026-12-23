@@ -77,17 +77,6 @@ class AppLocalizationsUz extends AppLocalizations {
   String get mobileClearMoves => 'Yurişlarni tozalaş';
 
   @override
-  String get mobileCodeExpiresMessage => 'Kodning amal qiliş muddati 5 daqiqadan söng tugaydi va undan faqat bir marta foydalaniş mumkin.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Kod';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'Kod $param ta belgidan iborat.';
-  }
-
-  @override
   String get mobileCopied => 'Nusxa olindi.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Tarmoq jurnali';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Agar biror akkaunt $param1 ga mos kelgan bölsa, unga $param2 ta belgili kod yuborildi. Kiruvçi xatlaringizni tekşiring va kodni pastga kiriting.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'Kod yaroqsiz yoki muddati tugagan.';
 
   @override
   String get mobileLocalDatabaseSize => 'Lokal maʼlumotlar bazasining hajmi';
@@ -321,9 +302,6 @@ class AppLocalizationsUz extends AppLocalizations {
   String get mobileSelectAStudy => 'Saboqni tanlaş';
 
   @override
-  String get mobileSendMeACode => 'Menga kod yubor';
-
-  @override
   String get mobileServerAnalysis => 'Server tahlili';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsUz extends AppLocalizations {
   String get mobileShowResult => 'Natijani körsatiş';
 
   @override
-  String get mobileSignInWithBrowser => 'Browser orqali kiriş';
-
-  @override
-  String get mobileSignInWithEmail => 'E-poçta orqali kiriş';
-
-  @override
   String get mobileSimpleDelay => 'Oddiy keçikiş';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Kuzatiş';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'Kirişingiz uçun e-poçta orqali kod yuboramiz.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'Özingizni çorlay olmaysiz';

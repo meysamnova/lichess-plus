@@ -77,17 +77,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mobileClearMoves => 'Borrar movimientos';
 
   @override
-  String get mobileCodeExpiresMessage => 'El código caduca después de 5 minutos y solo se puede utilizar una vez.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Código';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'El código tiene $param caracteres de longitud.';
-  }
-
-  @override
   String get mobileCopied => 'Copiado.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Registros de red';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Si una cuenta coincide con $param1, se te envió un código de $param2 caracteres. Verifica tu bandeja de entrada e ingresa el siguiente código.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'Este código no es válido o ha caducado.';
 
   @override
   String get mobileLocalDatabaseSize => 'Tamaño de base de datos local';
@@ -321,9 +302,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mobileSelectAStudy => 'Selecciona un estudio';
 
   @override
-  String get mobileSendMeACode => 'Recibir un código';
-
-  @override
   String get mobileServerAnalysis => 'Análisis en el servidor';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mobileShowResult => 'Ver resultado';
 
   @override
-  String get mobileSignInWithBrowser => 'Iniciar sesión con el navegador';
-
-  @override
-  String get mobileSignInWithEmail => 'Inicia sesión con un correo electrónico';
-
-  @override
   String get mobileSimpleDelay => 'Retraso simple';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Ver';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'Te enviaremos un código para iniciar sesión.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'No puedes desafiarte a ti mismo';

@@ -77,17 +77,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileClearMoves => 'Fjern alle trekk';
 
   @override
-  String get mobileCodeExpiresMessage => 'Koden utløper etter 5 minutter og kan bare brukes én gang.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Kode';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'Koden består av $param tegn.';
-  }
-
-  @override
   String get mobileCopied => 'Kopiert.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Nettverkslogger';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Hvis en konto samsvarer med $param1, ble en kode på $param2 tegn sendt dit. Sjekk innboksen og skriv inn koden nedenfor.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'Denne koden er ugyldig eller har utløpt.';
 
   @override
   String get mobileLocalDatabaseSize => 'Størrelse på lokal database';
@@ -321,9 +302,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileSelectAStudy => 'Velg en studie';
 
   @override
-  String get mobileSendMeACode => 'Send meg en kode';
-
-  @override
   String get mobileServerAnalysis => 'Serveranalyse';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileShowResult => 'Vis resultat';
 
   @override
-  String get mobileSignInWithBrowser => 'Logg inn med nettleseren';
-
-  @override
-  String get mobileSignInWithEmail => 'Logg inn med e-post';
-
-  @override
   String get mobileSimpleDelay => 'Enkel forsinkelse';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Se';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'Vi sender deg en kode på e-post som du kan logge inn med.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'Du kan ikke utfordre deg selv';

@@ -77,17 +77,6 @@ class AppLocalizationsGl extends AppLocalizations {
   String get mobileClearMoves => 'Borrar os movementos';
 
   @override
-  String get mobileCodeExpiresMessage => 'O código caduca ós 5 minutos e só se pode empregar unha vez.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Código';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'O código ten unha lonxitude de $param caracteres.';
-  }
-
-  @override
   String get mobileCopied => 'Copiada.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Rexistros de rede';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Se hai unha conta asociada ao correo electrónico $param1, enviouse a este enderezo un código de $param2 caracteres. Comproba a túa bandexa de entrada e introduce este código a continuación.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'O código é incorrecto ou caducou.';
 
   @override
   String get mobileLocalDatabaseSize => 'Tamaño da base de datos local';
@@ -321,9 +302,6 @@ class AppLocalizationsGl extends AppLocalizations {
   String get mobileSelectAStudy => 'Selecciona un estudo';
 
   @override
-  String get mobileSendMeACode => 'Envíame un código';
-
-  @override
   String get mobileServerAnalysis => 'Análise no servidor';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsGl extends AppLocalizations {
   String get mobileShowResult => 'Amosar o resultado';
 
   @override
-  String get mobileSignInWithBrowser => 'Rexistrarse co navegador';
-
-  @override
-  String get mobileSignInWithEmail => 'Rexistrarse cun correo electrónico';
-
-  @override
   String get mobileSimpleDelay => 'Modo con retardo simple';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Ver';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'Enviarémosche un código por correo electrónico para que poidas rexistrarte.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'Non podes desafiarte a ti mesmo';

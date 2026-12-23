@@ -77,17 +77,6 @@ class AppLocalizationsCa extends AppLocalizations {
   String get mobileClearMoves => 'Neteja moviments';
 
   @override
-  String get mobileCodeExpiresMessage => 'El codi caduca al cap de 5 minuts i només es pot utilitzar una vegada.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Codi';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'El codi té una longitud de $param caràcters.';
-  }
-
-  @override
   String get mobileCopied => 'Copiat.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Registres de xarxa';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Si un compte és igual a $param1, un $param2 codi de caràcters serà enviat. Comproveu la vostra bústia i introduïu el codi a continuació.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'El codi és invàlid o ha caducat.';
 
   @override
   String get mobileLocalDatabaseSize => 'Mida de la base de dades local';
@@ -321,9 +302,6 @@ class AppLocalizationsCa extends AppLocalizations {
   String get mobileSelectAStudy => 'Selecciona un estudi';
 
   @override
-  String get mobileSendMeACode => 'Envia\'m un codi';
-
-  @override
   String get mobileServerAnalysis => 'Anàlisis al servidor';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsCa extends AppLocalizations {
   String get mobileShowResult => 'Mostra el resultat';
 
   @override
-  String get mobileSignInWithBrowser => 'Identifiqueu-vos al navegador';
-
-  @override
-  String get mobileSignInWithEmail => 'Identifiqueu-vos amb el correu electrònic';
-
-  @override
   String get mobileSimpleDelay => 'Retard simple';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Visualitza';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'T\'enviarem un correu electrònic per a identificar-te.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'No pots desafiar a tu mateix';

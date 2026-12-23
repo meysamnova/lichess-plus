@@ -77,17 +77,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get mobileClearMoves => 'Clear moves';
 
   @override
-  String get mobileCodeExpiresMessage => 'Il codice scade dopo 5 minuti e può essere utilizzato solo una volta.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Codice';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'Il codice è lungo $param caratteri.';
-  }
-
-  @override
   String get mobileCopied => 'Copiato.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Log di rete';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Se un account corrisponde a $param1, è stato inviato un codice $param2 . Controlla la posta in arrivo e inserisci il codice qui sotto.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'Questo codice non è valido o è scaduto.';
 
   @override
   String get mobileLocalDatabaseSize => 'Dimensione database locale';
@@ -321,9 +302,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get mobileSelectAStudy => 'Seleziona uno studio';
 
   @override
-  String get mobileSendMeACode => 'Inviami un codice';
-
-  @override
   String get mobileServerAnalysis => 'Analisi sul server';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get mobileShowResult => 'Mostra risultato';
 
   @override
-  String get mobileSignInWithBrowser => 'Accedi con il browser';
-
-  @override
-  String get mobileSignInWithEmail => 'Accedi con un\'email';
-
-  @override
   String get mobileSimpleDelay => 'Ritardo semplice';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Guarda';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'Ti invieremo un codice con cui accedere.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'Non puoi sfidare te stesso';

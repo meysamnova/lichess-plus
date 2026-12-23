@@ -142,6 +142,9 @@ sealed class const LightExportedGame._() with _$LightExportedGame {
   /// Whether the game was imported on lichess, and thus not played on the site.
   bool get isImported => source?.isImport == true;
 
+  /// Whether the game can still be opened as an active game.
+  bool get isOngoing => status == GameStatus.created || status == GameStatus.started;
+
   String clockDisplay(AppLocalizations l10n) {
     return daysPerTurn != null
         ? l10n.nbDays(daysPerTurn!)

@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
+import 'package:lichess_mobile/src/model/auth/auth_repository.dart';
 import 'package:lichess_mobile/src/model/auth/auth_storage.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
@@ -12,6 +13,7 @@ import 'package:lichess_mobile/src/view/account/account_menu.dart';
 import 'package:lichess_mobile/src/widgets/user.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../model/auth/auth_repository_test.dart' show FakeFlutterAppAuth;
 import '../../model/auth/fake_auth_storage.dart';
 import '../../network/fake_http_client_factory.dart';
 import '../../test_helpers.dart';
@@ -135,5 +137,34 @@ void main() {
     // Let the account request complete.
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
+  });
+
+  testWidgets('the signed-out account icon opens the menu and starts browser sign-in', (
+    tester,
+  ) async {
+    var authorizationCount = 0;
+    final app = await makeTestProviderScopeApp(
+      tester,
+      home: Scaffold(appBar: AppBar(actions: const [AccountMenuButton()])),
+      overrides: {
+        appAuthProvider: appAuthProvider.overrideWith(
+          (ref) => FakeFlutterAppAuth((request) {
+            authorizationCount++;
+            return Future.error(Exception('authorization failed'));
+          }),
+        ),
+      },
+    );
+
+    await tester.pumpWidget(app);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(AccountMenuButton));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AccountMenuScreen), findsOneWidget);
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+
+    expect(authorizationCount, 1);
   });
 }

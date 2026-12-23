@@ -77,17 +77,6 @@ class AppLocalizationsEo extends AppLocalizations {
   String get mobileClearMoves => 'Clear moves';
 
   @override
-  String get mobileCodeExpiresMessage => 'The code expires after 5 minutes and can only be used once.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Code';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'The code is $param characters long.';
-  }
-
-  @override
   String get mobileCopied => 'Copied.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsEo extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Network logs';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'If an account matches $param1, a $param2 character code was sent to it. Check your inbox and enter the code below.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'This code is invalid or has expired.';
 
   @override
   String get mobileLocalDatabaseSize => 'Local database size';
@@ -321,9 +302,6 @@ class AppLocalizationsEo extends AppLocalizations {
   String get mobileSelectAStudy => 'Select a study';
 
   @override
-  String get mobileSendMeACode => 'Send me a code';
-
-  @override
   String get mobileServerAnalysis => 'Analizo per servilo';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsEo extends AppLocalizations {
   String get mobileShowResult => 'Montri rezulton';
 
   @override
-  String get mobileSignInWithBrowser => 'Saluti per retumilo';
-
-  @override
-  String get mobileSignInWithEmail => 'Saluti per retpoŝto';
-
-  @override
   String get mobileSimpleDelay => 'Simpla prokrasto';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsEo extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Spekti';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'Ni retpoŝtas kodon al vi, per kiu vi povos saluti.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'Vi ne povas defii vin mem';

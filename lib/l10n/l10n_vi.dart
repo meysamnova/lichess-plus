@@ -77,17 +77,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileClearMoves => 'Xóa hết nước đi';
 
   @override
-  String get mobileCodeExpiresMessage => 'Mã sẽ hết hạn sau 5 phút và chỉ có thể được sử dụng một lần.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Mã';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'Mã hợp lệ có độ dài là $param kí tự.';
-  }
-
-  @override
   String get mobileCopied => 'Đã sao chép.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Nhật ký mạng';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Nếu tài khoản liên kết với $param1, một mã $param2 kí tự sẽ được gửi đến tài khoản đó. Kiểm tra hộp thư đến của bạn và nhập mã bên dưới.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'Mã này không hợp lệ hoặc đã hết hạn.';
 
   @override
   String get mobileLocalDatabaseSize => 'Kích thước CSDL cục bộ';
@@ -321,9 +302,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileSelectAStudy => 'Chọn một nghiên cứu';
 
   @override
-  String get mobileSendMeACode => 'Gửi mã cho tôi';
-
-  @override
   String get mobileServerAnalysis => 'Phân tích trên máy chủ';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileShowResult => 'Xem kết quả';
 
   @override
-  String get mobileSignInWithBrowser => 'Đăng nhập bằng trình duyệt';
-
-  @override
-  String get mobileSignInWithEmail => 'Đăng nhập bằng email';
-
-  @override
   String get mobileSimpleDelay => 'Độ trễ đơn giản';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Xem';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'Chúng tôi sẽ gửi mã đăng nhập cho bạn qua email.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'Bạn không thể tự thách đấu chính mình';

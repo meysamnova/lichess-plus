@@ -6,6 +6,7 @@
   <string name="accountPreferencesHelp" comment="Help displayed on the account preferences screen.">These preferences are applied to your Lichess account and will be used across all devices.</string>
   <string name="addToStudy" comment="Menu action in the analysis screen to add the current position or game to a study.">Add to study</string>
   <string name="allGames" comment="This is shown instead of 'Number of Games' if the number could not be loaded">All games</string>
+
   <string name="allowTakebacksAndHints" comment="Subtitle of the casual mode switch when playing against the offline computer.">Allow takebacks and hints</string>
   <string name="appLogs" comment="Settings entry and screen title showing the app logs stored on the device.">App logs</string>
   <string name="amoledBlack" comment="Name of the pure black theme mode for AMOLED screens, shown in the app theme picker.">Amoled black</string>
@@ -22,9 +23,6 @@
   <string name="chooseCustomBackground" comment="Theme settings entry that opens the custom background picker.">Choose a custom background</string>
   <string name="clearButton" comment="Buttons that clear things, e.g. recent searches. Should be short." maxLength="10">Clear</string>
   <string name="clearMoves" comment="Menu action that removes all moves and variations from the standalone analysis board.">Clear moves</string>
-  <string name="codeExpiresMessage" comment="Shown below the login code field in the email sign in flow.">The code expires after 5 minutes and can only be used once.</string>
-  <string name="codeFieldLabel" comment="Label of the text field where the user enters their email login code.">Code</string>
-  <string name="codeLengthMessage" comment="Validation error when the entered login code has the wrong length. %s is the expected length, e.g. 6.">The code is %s characters long.</string>
   <string name="copied" comment="Snackbar shown after copying a challenge URL to the clipboard.">Copied.</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">Clear saved move</string>
   <string name="customizeButton" comment="Text of a button, so translation should be short." maxLength="10">Customize</string>
@@ -50,8 +48,6 @@
   <string name="hello" comment="Label of the home screen 'Hello' widget in the home customization editor.">Hello</string>
   <string name="homeTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Home</string>
   <string name="httpLogs" comment="Settings entry and screen title showing the network request logs stored on the device.">Network logs</string>
-  <string name="ifAccountMatchesCodeSent" comment="Shown after requesting an email login code. %1$s is the email address, %2$s is the code length.">If an account matches %1$s, a %2$s character code was sent to it. Check your inbox and enter the code below.</string>
-  <string name="invalidOrExpiredLoginCode" comment="Error shown when an email login code is wrong or expired.">This code is invalid or has expired.</string>
   <string name="localDatabaseSize" comment="Settings screen entry showing the size of the local database.">Local database size</string>
   <string name="moveOnRelease" comment="Board settings switch: make the move when the finger is lifted instead of on tap.">Move on release</string>
   <string name="moveOnReleaseSubtitle" comment="Explanation of the 'Move on release' board setting.">When moving a piece by tapping, the move is made when you lift your finger, letting you slide to change the destination square.</string>
@@ -98,9 +94,10 @@
   <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Puzzles</string>
   <string name="rateThisApp" comment="Settings screen entry that opens the app store listing.">Rate this app</string>
   <string name="recentSearches" comment="Title of the recent searches section in the search screen.">Recent searches</string>
+
   <string name="removeBookmark" comment="Label of the action of removing a game bookmark. Used in various places of the app where the space is constrained so this should remain short (eg: don't translate as 'Remove game bookmark', keep the essential).">Remove bookmark</string>
+
   <string name="selectAStudy" comment="Screen title when choosing a study to add a PGN to.">Select a study</string>
-  <string name="sendMeACode" comment="Button that requests an email login code on the email sign in screen.">Send me a code</string>
   <string name="serverAnalysis" comment="Title of a switch in analysis settings, used to toggle the server analysis display.">Server analysis</string>
   <string name="settingsClockPosition" comment="Clock position entry in main settings screen.">Clock position</string>
   <string name="settingsCustomBackgroundPresets" comment="Displayed on the custom background theme screen.">Presets</string>
@@ -138,8 +135,6 @@
   <string name="showEngineLines" comment="Analysis/broadcast/study settings switch that toggles engine lines.">Show engine lines</string>
   <string name="showEvaluationGauge" comment="Analysis/broadcast settings switch that toggles the evaluation gauge.">Show evaluation gauge</string>
   <string name="showResult" comment="This is the label of a button in the bottom bar shown when viewing a game from your history. Pressing the button will open a dialog showing the game's result (e.g 'White resigned') and displaying button such as 'new opponent'">Show result</string>
-  <string name="signInWithBrowser" comment="Sign in option that starts the OAuth browser flow.">Sign in with the browser</string>
-  <string name="signInWithEmail" comment="Sign in option and screen title for the email login code flow.">Sign in with an email</string>
   <string name="simpleDelay" comment="Name of the simple delay chess clock time control type.">Simple delay</string>
   <string name="smallBoard" comment="Analysis/broadcast/study settings switch that uses a smaller board.">Small board</string>
   <string name="somethingWentWrong" comment="This is a generic text to be shown when something unexpected happens, e.g. failing to load data from the server.">Something went wrong.</string>
@@ -149,7 +144,7 @@
   <string name="tablebaseOffline" comment="Message shown when the endgame tablebase is not available offline.">Tablebase is not available offline.</string>
   <string name="theme" comment="Graphic theme section in the global app settings.">Theme</string>
   <string name="toBeAnnounced" comment="Label for a broadcast calendar section when the broadcast date has not been announced.">To be announced</string>
-  <string name="tooManyLoginAttempts" comment="Error shown when too many email login code requests were made.">Too many attempts. Please try again later.</string>
+  <string name="tooManyLoginAttempts" comment="Error shown when too many sign-in or account deletion attempts were made.">Too many attempts. Please try again later.</string>
   <string name="tournamentCompleted" comment="Title of a tab in the tournament screen, showing tournaments that are already completed. Translation should be short ideally one word" maxLength="10">Completed</string>
   <string name="tournamentJumpToMyPage" comment="Accessibility description of a button that jumps to user's position in tournament standings">Jump to my page</string>
   <string name="unsupportedVariant" comment="Shown when trying to access/play a variant not yet supported in the app.">Variant %s is not supported in this version.</string>
@@ -158,6 +153,5 @@
   <string name="viewLicenses" comment="Account menu entry that opens the open source licenses page.">View licences</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">Waiting for opponent to join...</string>
   <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Watch</string>
-  <string name="weWillEmailYouCode" comment="Shown on the email sign in screen before requesting a login code.">We will email you a code to sign in with.</string>
   <string name="youCannotChallengeYourself" comment="Error snackbar when trying to challenge yourself from the board editor.">You cannot challenge yourself</string>
 </resources>

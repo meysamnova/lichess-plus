@@ -325,24 +325,6 @@ abstract class AppLocalizations {
   /// **'Clear moves'**
   String get mobileClearMoves;
 
-  /// No description provided for @mobileCodeExpiresMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'The code expires after 5 minutes and can only be used once.'**
-  String get mobileCodeExpiresMessage;
-
-  /// No description provided for @mobileCodeFieldLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Code'**
-  String get mobileCodeFieldLabel;
-
-  /// No description provided for @mobileCodeLengthMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'The code is {param} characters long.'**
-  String mobileCodeLengthMessage(String param);
-
   /// No description provided for @mobileCopied.
   ///
   /// In en, this message translates to:
@@ -492,18 +474,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Network logs'**
   String get mobileHttpLogs;
-
-  /// No description provided for @mobileIfAccountMatchesCodeSent.
-  ///
-  /// In en, this message translates to:
-  /// **'If an account matches {param1}, a {param2} character code was sent to it. Check your inbox and enter the code below.'**
-  String mobileIfAccountMatchesCodeSent(String param1, String param2);
-
-  /// No description provided for @mobileInvalidOrExpiredLoginCode.
-  ///
-  /// In en, this message translates to:
-  /// **'This code is invalid or has expired.'**
-  String get mobileInvalidOrExpiredLoginCode;
 
   /// No description provided for @mobileLocalDatabaseSize.
   ///
@@ -793,12 +763,6 @@ abstract class AppLocalizations {
   /// **'Select a study'**
   String get mobileSelectAStudy;
 
-  /// No description provided for @mobileSendMeACode.
-  ///
-  /// In en, this message translates to:
-  /// **'Send me a code'**
-  String get mobileSendMeACode;
-
   /// No description provided for @mobileServerAnalysis.
   ///
   /// In en, this message translates to:
@@ -1021,18 +985,6 @@ abstract class AppLocalizations {
   /// **'Show result'**
   String get mobileShowResult;
 
-  /// No description provided for @mobileSignInWithBrowser.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in with the browser'**
-  String get mobileSignInWithBrowser;
-
-  /// No description provided for @mobileSignInWithEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in with an email'**
-  String get mobileSignInWithEmail;
-
   /// No description provided for @mobileSimpleDelay.
   ///
   /// In en, this message translates to:
@@ -1140,12 +1092,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Watch'**
   String get mobileWatchTab;
-
-  /// No description provided for @mobileWeWillEmailYouCode.
-  ///
-  /// In en, this message translates to:
-  /// **'We will email you a code to sign in with.'**
-  String get mobileWeWillEmailYouCode;
 
   /// No description provided for @mobileYouCannotChallengeYourself.
   ///

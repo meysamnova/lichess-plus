@@ -77,17 +77,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mobileClearMoves => 'Clear moves';
 
   @override
-  String get mobileCodeExpiresMessage => 'O código expira em 5 minutos e só pode ser usado uma vez.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Código';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'O código tem $param caracteres.';
-  }
-
-  @override
   String get mobileCopied => 'Copiado.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Registos da rede';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'If an account matches $param1, a $param2 character code was sent to it. Check your inbox and enter the code below.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'Este código é inválido ou expirou.';
 
   @override
   String get mobileLocalDatabaseSize => 'Tamanho da base de dados local';
@@ -321,9 +302,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mobileSelectAStudy => 'Selecionar um estudo';
 
   @override
-  String get mobileSendMeACode => 'Envie-me um código';
-
-  @override
   String get mobileServerAnalysis => 'Análise do servidor';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mobileShowResult => 'Mostrar resultado';
 
   @override
-  String get mobileSignInWithBrowser => 'Entrar com o navegador';
-
-  @override
-  String get mobileSignInWithEmail => 'Entrar com o email';
-
-  @override
   String get mobileSimpleDelay => 'Simple delay';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Assistir';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'Nós enviaremos-lhe um código por e-mail para entrar.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'Não pode desafiar-se a si mesmo';
@@ -7907,17 +7876,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mobileClearMoves => 'Limpar lances';
 
   @override
-  String get mobileCodeExpiresMessage => 'O código expira em 5 minutos e só pode ser usado uma vez.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Código';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'O código deve ter $param caracteres.';
-  }
-
-  @override
   String get mobileCopied => 'Copiado.';
 
   @override
@@ -7995,14 +7953,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get mobileHttpLogs => 'Registros de rede';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Se houver uma conta associada a $param1, um código de $param2 caracteres foi enviado para ela. Verifique sua caixa de entrada e insira o código abaixo.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'Este código é inválido ou expirou.';
 
   @override
   String get mobileLocalDatabaseSize => 'Tamanho do banco de dados local';
@@ -8151,9 +8101,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mobileSelectAStudy => 'Selecione um estudo';
 
   @override
-  String get mobileSendMeACode => 'Me envie um código';
-
-  @override
   String get mobileServerAnalysis => 'Análise do servidor';
 
   @override
@@ -8265,12 +8212,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mobileShowResult => 'Mostrar resultado';
 
   @override
-  String get mobileSignInWithBrowser => 'Entrar pelo navegador';
-
-  @override
-  String get mobileSignInWithEmail => 'Entrar com e-mail';
-
-  @override
   String get mobileSimpleDelay => 'Atraso simples';
 
   @override
@@ -8325,9 +8266,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get mobileWatchTab => 'Assistir';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'Enviaremos um código de acesso para o seu e-mail.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'Você não pode desafiar a si mesmo';

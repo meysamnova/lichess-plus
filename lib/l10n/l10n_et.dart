@@ -77,17 +77,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get mobileClearMoves => 'Clear moves';
 
   @override
-  String get mobileCodeExpiresMessage => 'Kood aegub 5 minuti pärast ja seda saab kasutada vaid ühe korra.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Kood';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'Koodi pikkus on $param tähemärki.';
-  }
-
-  @override
   String get mobileCopied => 'Kopeeritud.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Võrgulogid';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Kui konto vastab aadressile $param1, saadeti sellele $param2 märgikood. Vaata oma postkasti ja sisesta kood.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'See kood on vigane või aegunud.';
 
   @override
   String get mobileLocalDatabaseSize => 'Kohaliku andmebaasi suurus';
@@ -321,9 +302,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get mobileSelectAStudy => 'Vali uuring';
 
   @override
-  String get mobileSendMeACode => 'Saada mulle kood';
-
-  @override
   String get mobileServerAnalysis => 'Serveri analüüs';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get mobileShowResult => 'Näita tulemust';
 
   @override
-  String get mobileSignInWithBrowser => 'Logi sisse brauseri kaudu';
-
-  @override
-  String get mobileSignInWithEmail => 'Logi sisse e-posti kaudu';
-
-  @override
   String get mobileSimpleDelay => 'Lihtne viivitus';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Vaata';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'Saadame sulle e-postiga sisselogimiskoodi.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'Sa ei saa endale väljakutset esitada';

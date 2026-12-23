@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
-import 'package:lichess_mobile/src/model/auth/bearer.dart';
 import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/speed.dart';
@@ -255,11 +254,7 @@ void main() {
       expect(masters.containsKey('Authorization'), isFalse);
       expect(masters['User-Agent'], 'Lichess Mobile/0.0.0');
       for (final path in ['/lichess', '/player']) {
-        expect(
-          requests[path]!.headers['Authorization'],
-          'Bearer ${signBearerToken('test-token')}',
-          reason: path,
-        );
+        expect(requests[path]!.headers['Authorization'], 'Bearer test-token', reason: path);
       }
     });
   });

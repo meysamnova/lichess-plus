@@ -77,17 +77,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get mobileClearMoves => 'پاکیدنِ حرکت';
 
   @override
-  String get mobileCodeExpiresMessage => 'این رمز پس از ۵ دقیقه منقضی می‌شود و فقط یک بار می‌تواند استفاده شود.';
-
-  @override
-  String get mobileCodeFieldLabel => 'رمز';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'طولِ رمز $param نویسه است.';
-  }
-
-  @override
   String get mobileCopied => 'رونوشت گرفته شد.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'ثبته‌های شبکه';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'اگر حسابی با $param1 منطبق باشد، رمز $param2 نویسه‌ای برای آن فرستاده شده است. صندوق‌تان را بررسید و رمز را در زیر وارد کنید.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'این رمز نامعتبر است یا منقضی شده است.';
 
   @override
   String get mobileLocalDatabaseSize => 'اندازه پادای محلی';
@@ -321,9 +302,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get mobileSelectAStudy => 'انتخاب یک مطالعه';
 
   @override
-  String get mobileSendMeACode => 'رمز را به من بفرست';
-
-  @override
   String get mobileServerAnalysis => 'تحلیلِ کارساز';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get mobileShowResult => 'نمایش پیامد';
 
   @override
-  String get mobileSignInWithBrowser => 'ورود با مرورگر';
-
-  @override
-  String get mobileSignInWithEmail => 'ورود با رایانامه';
-
-  @override
   String get mobileSimpleDelay => 'تاخیرِ ساده';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'تماشا';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'برای ورود، کدی را به رایانامه‌تان خواهیم فرستاد.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'نمی‌توانید به خودتان پیشنهاد بازی دهید';

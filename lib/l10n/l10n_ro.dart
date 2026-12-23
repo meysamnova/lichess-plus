@@ -77,17 +77,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get mobileClearMoves => 'Șterge mutările';
 
   @override
-  String get mobileCodeExpiresMessage => 'Codul expiră după 5 minute și poate fi folosit o singură dată.';
-
-  @override
-  String get mobileCodeFieldLabel => 'Cod';
-
-  @override
-  String mobileCodeLengthMessage(String param) {
-    return 'Codul este lung de $param caractere.';
-  }
-
-  @override
   String get mobileCopied => 'Copiat.';
 
   @override
@@ -165,14 +154,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get mobileHttpLogs => 'Loguri rețea';
-
-  @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Dacă un cont corespunde cu $param1, i s-a trimis un cod de caractere $param2. Verifică-ți inbox-ul și introdu codul de mai jos.';
-  }
-
-  @override
-  String get mobileInvalidOrExpiredLoginCode => 'Codul este invalid sau a expirat.';
 
   @override
   String get mobileLocalDatabaseSize => 'Dimensiunea bazei de date locale';
@@ -321,9 +302,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get mobileSelectAStudy => 'Selectează un studiu';
 
   @override
-  String get mobileSendMeACode => 'Trimite-mi un cod';
-
-  @override
   String get mobileServerAnalysis => 'Analiză server';
 
   @override
@@ -435,12 +413,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get mobileShowResult => 'Arată rezultatul';
 
   @override
-  String get mobileSignInWithBrowser => 'Autentificare cu browser-ul';
-
-  @override
-  String get mobileSignInWithEmail => 'Autentificare prin e-mail';
-
-  @override
   String get mobileSimpleDelay => 'Întârziere simplă';
 
   @override
@@ -495,9 +467,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get mobileWatchTab => 'Vizionează';
-
-  @override
-  String get mobileWeWillEmailYouCode => 'Vă vom trimite prin e-mail un cod cu care să vă autentificați.';
 
   @override
   String get mobileYouCannotChallengeYourself => 'Nu te poți provoca singur';

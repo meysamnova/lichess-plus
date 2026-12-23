@@ -201,11 +201,12 @@ class PracticeEngineController(final PracticeEngineChapter _chapter)
   /// Adds [move] to the moves played.
   void _play(Move move) {
     final (position, san) = state.position.makeSan(move);
+    final sanMove = SanMove(san, move);
     state = state.copyWith(
-      steps: state.steps.add(Step(position: position, sanMove: SanMove(san, move))),
+      steps: state.steps.add(Step(position: position, sanMove: sanMove)),
       hint: null,
     );
-    ref.read(moveFeedbackServiceProvider).playedMove(san);
+    ref.read(moveFeedbackServiceProvider).playedMove(sanMove);
   }
 
   /// Judges the chapter as it stands, and ends it when that is decided.
@@ -243,7 +244,8 @@ class PracticeEngineController(final PracticeEngineChapter _chapter)
     final winningChancesBefore = evalBefore.winningChances(side);
     final winningChancesAfter = evalAfter.winningChances(side);
     final best = evalBefore.bestMove;
-    final isBest = best == null || normalizeUci(best.uci) == normalizeUci(move.uci);
+    final isBest =
+        best == null || positionBefore.normalizeMove(move) == positionBefore.normalizeMove(best);
 
     final verdict = MoveVerdict.fromShift(
       winningChancesBefore - winningChancesAfter,
@@ -341,7 +343,7 @@ sealed class const PracticeEngineState._() with _$PracticeEngineState {
 
   /// Whether [position] has occurred three times, counting the initial position.
   bool get isThreefoldRepetition {
-    String key(Position position) => position.fen.split(' ').take(4).join(' ');
+    String key(Position position) => fenToEpd(position.fen);
     final current = key(position);
     final positions = [initialPosition, ...steps.map((step) => step.position)];
     return positions.where((p) => key(p) == current).length >= 3;

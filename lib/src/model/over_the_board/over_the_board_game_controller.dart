@@ -99,7 +99,15 @@ class OverTheBoardGameController() extends Notifier<OverTheBoardGameState> {
     );
 
     // check for threefold repetition
-    if (state.game.steps.count((p) => p.position.board == newStep.position.board) == 3) {
+    if (state.game.steps.count(
+          (p) =>
+              p.position.board == newStep.position.board &&
+              p.position.castles == newStep.position.castles &&
+              p.position.epSquareOf(.legal) == newStep.position.epSquareOf(.legal) &&
+              p.position.turn == newStep.position.turn &&
+              p.position.pockets == newStep.position.pockets,
+        ) ==
+        3) {
       state = state.copyWith(game: state.game.copyWith(isThreefoldRepetition: true));
     } else {
       state = state.copyWith(game: state.game.copyWith(isThreefoldRepetition: false));
@@ -133,7 +141,7 @@ class OverTheBoardGameController() extends Notifier<OverTheBoardGameState> {
       _clock.pause();
     }
 
-    _moveFeedback(sanMove);
+    ref.read(moveFeedbackServiceProvider).playedMove(sanMove, variant: state.game.meta.variant);
   }
 
   void onFlag(Side side) {
@@ -151,17 +159,6 @@ class OverTheBoardGameController() extends Notifier<OverTheBoardGameState> {
   void goBack() {
     if (state.canGoBack) {
       state = state.copyWith(stepCursor: state.stepCursor - 1);
-    }
-  }
-
-  void _moveFeedback(SanMove sanMove) {
-    final isCheck = sanMove.san.contains('+');
-    if (sanMove.san.contains('x')) {
-      ref
-          .read(moveFeedbackServiceProvider)
-          .captureFeedback(state.game.meta.variant, check: isCheck);
-    } else {
-      ref.read(moveFeedbackServiceProvider).moveFeedback(check: isCheck);
     }
   }
 }

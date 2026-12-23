@@ -1,12 +1,12 @@
 import 'dart:convert';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/network/http.dart';
-import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
 import 'package:lichess_mobile/src/view/chesscom/chesscom_tab_screen.dart';
 import 'package:lichess_mobile/src/view/chesscom/chesscom_username.dart';
 import 'package:material_ui/material_ui.dart';
@@ -26,6 +26,16 @@ const _exportedGame = '''
 void main() {
   testWidgets('imports and opens the game without requesting new server analysis', (tester) async {
     final requests = <http.Request>[];
+    final launchedUrls = <String>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('plugins.flutter.io/url_launcher'),
+      (call) async {
+        if (call.method == 'launch') {
+          launchedUrls.add((call.arguments as Map)['url'] as String);
+        }
+        return true;
+      },
+    );
     const gameId = 'qVChCOTc';
     final archiveUri = Uri.parse('https://api.chess.com/pub/player/testuser/games/2025/01');
     final app = await makeTestProviderScopeApp(
@@ -98,21 +108,19 @@ void main() {
       requests.where((request) => request.method == 'POST').map((request) => request.url.path),
       ['/api/import'],
     );
-    expect(requests.where((request) => request.url.path == '/game/export/$gameId'), hasLength(1));
-    expect(find.byType(AnalysisScreen), findsOneWidget);
+    expect(launchedUrls, ['https://lichess.org/$gameId/white']);
+    expect(find.widgetWithText(FilledButton, 'Open in Lichess'), findsOneWidget);
 
-    await tester.pageBack();
-    await tester.pumpAndSettle();
-    expect(find.widgetWithText(FilledButton, 'View analysis'), findsOneWidget);
-
-    await tester.tap(find.widgetWithText(FilledButton, 'View analysis'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Open in Lichess'));
     await tester.pumpAndSettle();
 
     expect(
       requests.where((request) => request.method == 'POST').map((request) => request.url.path),
       ['/api/import'],
     );
-    expect(requests.where((request) => request.url.path == '/game/export/$gameId'), hasLength(2));
-    expect(find.byType(AnalysisScreen), findsOneWidget);
+    expect(launchedUrls, [
+      'https://lichess.org/$gameId/white',
+      'https://lichess.org/$gameId/white',
+    ]);
   });
 }

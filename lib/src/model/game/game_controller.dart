@@ -5,7 +5,6 @@ import 'package:dartchess/dartchess.dart';
 import 'package:deep_pick/deep_pick.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/binding/binding.dart';
@@ -93,6 +92,10 @@ class GameController(final GameFullId gameFullId)
   /// causing the player to flag.
   /// It will also help with lila-ws restarts.
   Timer? _transientMoveTimer;
+
+  /// The key of the pending move message in the socket client's retries, so that a move replaces
+  /// the retries of the previous one and a resync can stop them.
+  String get _moveRetryKey => gameFullId.gameId.value;
 
   /// Callback to be called when a full reload is needed.
   VoidCallback? _onFullReload;
@@ -382,11 +385,9 @@ class GameController(final GameFullId gameFullId)
       }
       final (newState, _) = _tryCancelMoveConfirmation(state.requireValue);
       state = AsyncValue.data(newState.copyWith(stepCursor: cursor));
-      final san = state.requireValue.game.stepAt(cursor).sanMove?.san;
-      if (san != null) {
-        _playReplayMoveSound(san);
-        HapticFeedback.lightImpact();
-      }
+      ref
+          .read(moveFeedbackServiceProvider)
+          .selectedMove(newState.game.stepAt(cursor).sanMove, variant: newState.game.meta.variant);
     }
   }
 
@@ -395,10 +396,7 @@ class GameController(final GameFullId gameFullId)
       final curState = state.requireValue;
       if (curState.stepCursor < curState.game.steps.length - 1) {
         state = AsyncValue.data(curState.copyWith(stepCursor: curState.stepCursor + 1));
-        final san = curState.game.stepAt(curState.stepCursor + 1).sanMove?.san;
-        if (san != null) {
-          _playReplayMoveSound(san);
-        }
+        _replayCurrentMove();
       }
     }
   }
@@ -411,10 +409,7 @@ class GameController(final GameFullId gameFullId)
         state = AsyncValue.data(
           newState.copyWith(stepCursor: didCancel ? newState.stepCursor : newState.stepCursor - 1),
         );
-        final san = state.requireValue.game.stepAt(state.requireValue.stepCursor).sanMove?.san;
-        if (san != null) {
-          _playReplayMoveSound(san);
-        }
+        _replayCurrentMove();
       }
     }
   }
@@ -628,7 +623,7 @@ class GameController(final GameFullId gameFullId)
       '${thinkTime?.inMilliseconds} ms, premove: $isPremove, clock was running: $wasRunning, '
       'with lag: $withLag)',
     );
-    _socketClient.send(topic, payload, ackable: true, withLag: withLag);
+    _socketClient.send(topic, payload, ackable: true, retryKey: _moveRetryKey, withLag: withLag);
 
     // A move sent before the event of the previous one came back replaces its timer: left running,
     // that one would reload the game 10 s later for nothing.
@@ -646,34 +641,35 @@ class GameController(final GameFullId gameFullId)
         : Duration.zero;
     final delay = pieceAnimationDuration ~/ 2;
 
+    final variant = state.requireValue.game.meta.variant;
+    void playFeedback() {
+      if (ref.mounted) {
+        ref.read(moveFeedbackServiceProvider).playedMove(sanMove, variant: variant);
+      }
+    }
+
     if (skipAnimationDelay || delay <= Duration.zero) {
-      _moveFeedback(sanMove);
+      playFeedback();
     } else {
-      Timer(delay, () {
-        _moveFeedback(sanMove);
-      });
+      Timer(delay, playFeedback);
     }
   }
 
-  void _moveFeedback(SanMove sanMove) {
-    final isCheck = sanMove.san.contains('+');
-    if (sanMove.san.contains('x')) {
-      ref
-          .read(moveFeedbackServiceProvider)
-          .captureFeedback(state.requireValue.game.meta.variant, check: isCheck);
-    } else {
-      ref.read(moveFeedbackServiceProvider).moveFeedback(check: isCheck);
-    }
+  void _replayCurrentMove() {
+    final current = state.requireValue;
+    final move = current.game.stepAt(current.stepCursor).sanMove;
+    ref.read(moveFeedbackServiceProvider).replayedMove(move, variant: current.game.meta.variant);
   }
 
-  /// Play the sound when replaying moves
-  void _playReplayMoveSound(String san) {
-    final soundService = ref.read(soundServiceProvider);
-    if (san.contains('x')) {
-      soundService.play(Sound.capture);
-    } else {
-      soundService.play(Sound.move);
-    }
+  /// Whether the move on the board at [ply] is [uci], or there is no move at [ply] to compare it
+  /// with. Castling compares equal whether it is written king to rook or king two squares.
+  bool _hasMoveAt(PlayableGame game, {required int ply, required String uci}) {
+    final index = game.steps.indexWhere((step) => step.position.ply == ply);
+    final localMove = index > 0 ? game.steps[index].sanMove?.move : null;
+    final serverMove = Move.parse(uci);
+    if (localMove == null || serverMove == null) return true;
+    final before = game.steps[index - 1].position;
+    return before.normalizeMove(localMove) == before.normalizeMove(serverMove);
   }
 
   /// Reload game
@@ -713,10 +709,13 @@ class GameController(final GameFullId gameFullId)
       case 'full':
         final fullEvent = GameFullEvent.fromJson(event.data as Map<String, dynamic>);
 
-        // The resync replaces our steps with the server's authoritative ones, so
-        // any optimistically-applied move is now either confirmed or gone: clear
-        // the pending-move marker.
+        // The resync replaces our steps with the server's authoritative ones, so any
+        // optimistically-applied move is now either confirmed or gone: clear the pending-move
+        // marker, and stop the periodic retries of the move, or one could play it after the board
+        // has shown it undone. A copy already sent when the socket opened, before this event, may
+        // still be played: the move event handler reloads the game if the board has moved on since.
         _transientMoveTimer?.cancel();
+        _socketClient.cancelAck(_moveRetryKey);
 
         final curState = state.requireValue;
 
@@ -795,6 +794,22 @@ class GameController(final GameFullId gameFullId)
           '(${playedSide == curState.game.youAre ? 'own' : 'opponent'} move, '
           'local last ply: $lastPly, $outcome)',
         );
+
+        // A move at a ply the board already has must be the one on the board. Otherwise the board
+        // went its own way, e.g. a move sent when the socket opened was played after the resync
+        // had undone it, and another move was made on the board in between. The server rejected
+        // that one, and only a reload brings the board back in line with it. The pending move was
+        // made in a position the server never had: its retries stop now, as the reconnect would
+        // resend it before the resync, and it could be legal and get played by then.
+        if (data.ply <= lastPly && !_hasMoveAt(curState.game, ply: data.ply, uci: data.uci)) {
+          _logger.warning(
+            'Received ${event.topic} ${data.uci} at ply ${data.ply}, which is not the move on the '
+            'board, reloading the game',
+          );
+          _socketClient.cancelAck(_moveRetryKey);
+          _reloadGame();
+          return;
+        }
 
         GameState newState = curState.copyWith(
           game: curState.game.copyWith(

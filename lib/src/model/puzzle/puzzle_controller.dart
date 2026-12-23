@@ -117,16 +117,17 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
     if (state.mode == PuzzleMode.play) {
       state = state.copyWith(hintSquare: null);
       final nodeList = _gameTree.branchesOn(state.currentPath).toList();
-      final movesToTest = nodeList.sublist(state.initialPath.size).map((e) => e.sanMove);
+      final movesToTest = nodeList.sublist(state.initialPath.size);
 
-      final isGoodMove = state.puzzle.testSolution(movesToTest);
+      final start = _gameTree.nodeAt(state.initialPath).position;
+      final isGoodMove = state.puzzle.testSolution(start, movesToTest);
 
       if (isGoodMove) {
         state = state.copyWith(feedback: .good, solutionPath: state.currentPath);
 
         final nextUci = state.puzzle.puzzle.solution.getOrNull(movesToTest.length);
         // checkmate is always a win
-        if (movesToTest.last.isCheckmate) {
+        if (movesToTest.last.sanMove.isCheckmate) {
           _completePuzzle();
         }
         // another puzzle move: let's continue
@@ -272,12 +273,10 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
 
     state = state.copyWith(result: result, resultSent: true);
 
-    final soundService = ref.read(soundServiceProvider);
-
     if (initialContext.isPuzzleStreak == true) {
       // one fail and streak is over
       if (result == PuzzleResult.lose) {
-        soundService.play(Sound.error);
+        ref.read(soundServiceProvider).play(.error);
         await Future<void>.delayed(const Duration(milliseconds: 500));
         _setPath(state.currentPath.penultimate);
         _mergeSolution();
@@ -359,24 +358,10 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
   void _setPath(UciPath path, {bool isNavigating = false, bool firstMove = false}) {
     final newNode = _gameTree.branchAt(path).view;
     final sanMove = newNode.sanMove;
-    if (!isNavigating) {
-      final isForward = path.size > state.currentPath.size;
-      if (isForward) {
-        final isCheck = sanMove.isCheck;
-        if (sanMove.isCapture) {
-          ref.read(moveFeedbackServiceProvider).captureFeedback(Variant.standard, check: isCheck);
-        } else {
-          ref.read(moveFeedbackServiceProvider).moveFeedback(check: isCheck);
-        }
-      }
-    } else {
-      // when isNavigating moves fast we don't want haptic feedback
-      final soundService = ref.read(soundServiceProvider);
-      if (sanMove.isCapture) {
-        soundService.play(Sound.capture);
-      } else {
-        soundService.play(Sound.move);
-      }
+    if (isNavigating) {
+      ref.read(moveFeedbackServiceProvider).replayedMove(sanMove);
+    } else if (path.size > state.currentPath.size) {
+      ref.read(moveFeedbackServiceProvider).playedMove(sanMove);
     }
     state = state.copyWith(
       mode: firstMove ? PuzzleMode.play : state.mode,
@@ -423,7 +408,7 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
       (index, previous, uci) {
         final moveObj = Move.parse(uci)!;
         final (pos, nodes) = previous;
-        final normalizedMove = _gameTree.normalizeMove(pos, moveObj);
+        final normalizedMove = pos.normalizeMove(moveObj);
         final (newPos, newSan) = pos.makeSan(normalizedMove);
         return (
           newPos,

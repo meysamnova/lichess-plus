@@ -86,10 +86,12 @@ class StormController(final StormControllerParams params) extends Notifier<Storm
     if (state.clock.endAt != null) return;
     state.clock.start();
 
+    final before = state.position;
     final expected = state.expectedMove;
     _addMove(move, ComboState.noChange, runStarted: true, userMove: true);
     state = state.copyWith(moves: state.moves + 1);
-    if (state.position.isGameOver || move == expected) {
+    if (state.position.isGameOver ||
+        (expected != null && before.normalizeMove(move) == before.normalizeMove(expected))) {
       final bonus = state.combo.bonus(getNext: true);
       if (bonus != null) {
         state.clock.addTime(bonus);
@@ -199,11 +201,12 @@ class StormController(final StormControllerParams params) extends Notifier<Storm
       case ComboState.noChange:
         newComboCurrent = state.combo.current;
     }
-    final pos = state.position;
+    final (position, san) = state.position.makeSan(move);
+    final sanMove = SanMove(san, move);
     state = state.copyWith(
       firstMovePlayed: isFirstMove || state.firstMovePlayed,
       mode: runStarted ? StormMode.running : state.mode,
-      position: state.position.play(move),
+      position: position,
       moveIndex: state.moveIndex + 1,
       combo: StormCombo(
         current: newComboCurrent,
@@ -212,13 +215,7 @@ class StormController(final StormControllerParams params) extends Notifier<Storm
     );
     Future<void>.delayed(userMove ? Duration.zero : const Duration(milliseconds: 250), () {
       if (!ref.mounted) return;
-      if (pos.board.pieceAt(move.to) != null) {
-        ref
-            .read(moveFeedbackServiceProvider)
-            .captureFeedback(Variant.standard, check: state.position.isCheck);
-      } else {
-        ref.read(moveFeedbackServiceProvider).moveFeedback(check: state.position.isCheck);
-      }
+      ref.read(moveFeedbackServiceProvider).playedMove(sanMove);
     });
   }
 

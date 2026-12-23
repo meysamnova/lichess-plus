@@ -28,7 +28,7 @@ sealed class const ServerAnalysisSource._() with _$ServerAnalysisSource {
       _StudyChapterServerAnalysisSource;
 }
 
-const Duration kMaxWaitForServerAnalysis = Duration(minutes: 1);
+const Duration kMaxWaitForServerAnalysis = Duration(minutes: 10);
 
 /// A provider for [ServerAnalysisService].
 final serverAnalysisServiceProvider = Provider<ServerAnalysisService>((Ref ref) {

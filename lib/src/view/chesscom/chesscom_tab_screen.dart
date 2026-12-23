@@ -3,14 +3,12 @@ import 'dart:convert';
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/binding/binding.dart';
-import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
-import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 
 import 'package:lichess_mobile/src/tab_navigation.dart';
+import 'package:lichess_mobile/src/utils/system.dart';
 import 'package:lichess_mobile/src/view/account/account_menu.dart';
-import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
 import 'package:lichess_mobile/src/view/auth/sign_in_error.dart';
 import 'package:lichess_mobile/src/view/auth/sign_in_options.dart';
 import 'package:lichess_mobile/src/view/chesscom/chesscom_username.dart';
@@ -131,7 +129,8 @@ Future<void> _writeImportsCache(Map<String, _ImportedGame> cache) {
 }
 
 /// Tab showing the configured chess.com account's games, with an action that imports the game to
-/// Lichess when needed and opens it in the in-app analysis screen.
+/// Lichess when needed and opens it in the official Lichess app, where server computer analysis
+/// can be requested (Lichess Plus cannot request it itself).
 class const ChessComTabScreen({super.key}) extends ConsumerStatefulWidget {
   @override
   ConsumerState<ChessComTabScreen> createState() => _ChessComTabScreenState();
@@ -181,13 +180,8 @@ class _ChessComTabScreenState() extends ConsumerState<ChessComTabScreen> {
         if (mounted) setState(() {});
       }
       if (!mounted) return;
-      await Navigator.of(context).pushHidingTabBar(
-        AnalysisScreen.buildRoute(
-          AnalysisOptions.archivedGame(
-            orientation: game.mySide,
-            gameId: GameId(imported.lichessId),
-          ),
-        ),
+      await System.instance.openInOfficialLichessApp(
+        Uri.parse('https://lichess.org/${imported.lichessId}/${game.mySide.name}'),
       );
     } catch (e) {
       if (mounted) {
@@ -282,8 +276,8 @@ class _ChessComTabScreenState() extends ConsumerState<ChessComTabScreen> {
                           child: Text(
                             authUser == null
                                 ? '$username — sign in to Lichess, then tap Analyze.'
-                                : '$username — tap a game to import it and open its analysis. '
-                                      'Existing server analysis is shown when available.',
+                                : '$username — tap a game to import it and open it in the official '
+                                      'Lichess app for server analysis.',
                             style: Theme.of(context).textTheme.bodyMedium,
                           ),
                         );
@@ -317,7 +311,7 @@ class _ChessComTabScreenState() extends ConsumerState<ChessComTabScreen> {
                                         ? 'Sign in'
                                         : imported == null
                                         ? 'Import & view'
-                                        : 'View analysis',
+                                        : 'Open in Lichess',
                                   ),
                           ),
                           onTap: busy ? null : () => _onGameAction(game, username),

@@ -19,6 +19,10 @@ class const ServerAnalysisSummary({
   required final IMap<String, String> pgnHeaders,
   required final AcplChartParams? acplChartParams,
   final Future<void> Function()? onRequestStudyAnalysis,
+
+  /// Opens this game in the official Lichess app, where server computer
+  /// analysis can be requested. Lichess Plus cannot request it itself.
+  final Future<void> Function()? onOpenInOfficialApp,
   final LightUser? whiteUser,
   final LightUser? blackUser,
   super.key,
@@ -101,7 +105,7 @@ class const ServerAnalysisSummary({
                     ),
                   ),
                 )
-              else
+              else ...[
                 const Center(
                   child: Padding(
                     padding: EdgeInsets.symmetric(vertical: 16.0, horizontal: 24.0),
@@ -111,6 +115,26 @@ class const ServerAnalysisSummary({
                     ),
                   ),
                 ),
+                if (onOpenInOfficialApp != null)
+                  Center(
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 16.0),
+                      child: FilledButton.tonalIcon(
+                        onPressed: () async {
+                          try {
+                            await onOpenInOfficialApp!();
+                          } catch (error) {
+                            if (context.mounted) {
+                              showSnackBar(context, error.toString(), type: SnackBarType.error);
+                            }
+                          }
+                        },
+                        icon: const Icon(Icons.open_in_new),
+                        label: const Text('Open in official Lichess app'),
+                      ),
+                    ),
+                  ),
+              ],
               const Spacer(),
             ],
           );

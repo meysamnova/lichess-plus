@@ -104,6 +104,16 @@ class MainActivity: FlutterActivity() {
           "getDefaultBrowser" -> {
             result.success(getDefaultBrowserInfo())
           }
+          // Opens a URL in a specific app package (the official Lichess app),
+          // so lichess.org links are not routed back into Lichess Plus.
+          "openUrlInPackage" -> {
+            val arguments = call.arguments as? Map<*, *>
+            val pkg = arguments?.get("package") as? String
+            val url = arguments?.get("url") as? String
+            result.success(
+              if (pkg != null && url != null) openUrlInPackage(pkg, url) else false
+            )
+          }
           // "getAvailableRam" -> {
           //   val memoryInfo = getAvailableMemory()
           //   val availMemInMb = memoryInfo.availMem / 1048576L
@@ -159,6 +169,20 @@ private fun decodeExclusionRects(inputRects: List<Map<String, Int>>): List<Rect>
     val activityManager = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
     return ActivityManager.MemoryInfo().also { memoryInfo ->
         activityManager.getMemoryInfo(memoryInfo)
+    }
+  }
+
+  private fun openUrlInPackage(pkg: String, url: String): Boolean {
+    return try {
+      val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+        setPackage(pkg)
+        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+      }
+      startActivity(intent)
+      true
+    } catch (e: Exception) {
+      Log.w("OpenUrlInPackage", "Failed to open $url in $pkg", e)
+      false
     }
   }
 

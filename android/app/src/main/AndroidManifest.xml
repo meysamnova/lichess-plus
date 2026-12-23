@@ -1,6 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Lets Lichess Plus hand games over to the official Lichess app. -->
+    <queries>
+        <package android:name="org.lichess.mobileV2" />
+    </queries>
     <!-- Explicitly define screen support for niche device compatibility -->
     <supports-screens
         android:smallScreens="true"

@@ -67,6 +67,34 @@ void main() {
     expect(find.text('No server analysis is available for this game.'), findsOneWidget);
   });
 
+  testWidgets('offers to open the game in the official app when there is no analysis', (
+    tester,
+  ) async {
+    var opened = false;
+    final app = await makeTestProviderScopeApp(
+      tester,
+      home: Scaffold(
+        body: ServerAnalysisSummary(
+          serverAnalysisSource: null,
+          playersAnalysis: null,
+          pgnHeaders: IMap<String, String>(const {}),
+          acplChartParams: null,
+          onOpenInOfficialApp: () async {
+            opened = true;
+          },
+        ),
+      ),
+    );
+
+    await tester.pumpWidget(app);
+    await tester.pumpAndSettle();
+
+    expect(find.text('No server analysis is available for this game.'), findsOneWidget);
+    await tester.tap(find.text('Open in official Lichess app'));
+    await tester.pumpAndSettle();
+    expect(opened, isTrue);
+  });
+
   testWidgets('retrieves and displays existing server analysis', (tester) async {
     final requests = <http.Request>[];
     final client = MockClient((request) {

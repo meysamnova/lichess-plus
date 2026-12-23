@@ -16,6 +16,7 @@ import 'package:lichess_mobile/src/utils/immersive_mode.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/utils/share.dart';
+import 'package:lichess_mobile/src/utils/system.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_actions.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_layout.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_player_widget.dart';
@@ -249,7 +250,12 @@ class _TabbedBodyState() extends State<_TabbedBody> with SingleTickerProviderSta
 
     _tabController = TabController(
       vsync: this,
-      initialIndex: tabs.indexOf(AnalysisTab.moves),
+      // Lichess Plus: archived (e.g. imported chess.com) games open on the
+      // server analysis summary tab, where the game can be handed over to
+      // the official app to request the analysis.
+      initialIndex: tabs.contains(AnalysisTab.summary)
+          ? tabs.indexOf(AnalysisTab.summary)
+          : tabs.indexOf(AnalysisTab.moves),
       length: tabs.length,
     );
   }
@@ -409,9 +415,14 @@ class const _Body({
             },
           ),
           AnalysisTreeView(options),
-          if (options case ArchivedGame())
+          if (options case ArchivedGame(:final gameId, :final orientation))
             ServerAnalysisSummary(
               serverAnalysisSource: null,
+              onOpenInOfficialApp: () async {
+                await System.instance.openInOfficialLichessApp(
+                  Uri.parse('https://lichess.org/$gameId/${orientation.name}'),
+                );
+              },
               playersAnalysis: analysisState.playersAnalysis,
               pgnHeaders: analysisState.pgnHeaders,
               whiteUser: analysisState.archivedGame?.white.user,
